@@ -89,7 +89,7 @@
             <span id="top-email-text">prudhviinfrasales@gmail.com</span>
           </a>
         </div>
-        <span class="text-gold-400 font-medium">Construction & Real Estate Development</span>
+        <span class="text-gold-400 font-medium">Construction & Developer</span>
       </div>
     </div>
 
@@ -199,7 +199,7 @@
         <div class="max-w-3xl">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-gold-500/40 text-gold-400 text-xs sm:text-sm font-semibold tracking-wide mb-6">
             <span class="w-2 h-2 rounded-full bg-gold-500"></span>
-            PRUDHVI INFRA • CONSTRUCTION & REAL ESTATE
+            PRUDHVI INFRA • CONSTRUCTION & DEVELOPER
           </div>
           <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.15] tracking-tight mb-6">
             Building Your Vision, <span class="text-gold-400">Creating Your Future.</span>
@@ -1047,10 +1047,16 @@ create policy "Allow public uploads project-images" on storage.objects
                 <button type="submit" class="px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm">
                   Save &amp; Sync with Supabase
                 </button>
+                <button type="button" onclick="checkSupabaseStorageUsage()" class="px-4 py-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs">
+                  Check Storage Usage
+                </button>
                 <button type="button" onclick="clearSupabaseConfig()" class="px-4 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50">
                   Disconnect (Use Local Storage)
                 </button>
               </div>
+              <p id="supabase-storage-usage-text" class="text-xs text-slate-600 pt-2">
+                Storage usage: click "Check Storage Usage" to inspect uploaded files in Supabase Storage and browser local storage.
+              </p>
             </form>
           </div>
         </div>
@@ -1185,26 +1191,11 @@ create policy "Allow public uploads project-images" on storage.objects
           state.supabaseClient = window.supabase.createClient(state.supabaseCfg.url, state.supabaseCfg.anonKey);
           if (badge) {
             badge.textContent = "Supabase Connected";
-            badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
-          }
-          return true;
-        } catch (_err) {
-          state.supabaseClient = null;
-        }
-      }
-      state.supabaseClient = null;
-      if (badge) {
-        badge.textContent = "Local Mode";
-        badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700";
-      }
-      return false;
-    }
-
-    async function pushKeyToSupabase(key, value) {
+    async function pushKeyToSupabase(key, value, useKeepalive = false) {
       if (!state.supabaseClient && (!state.supabaseCfg || !state.supabaseCfg.url || !state.supabaseCfg.anonKey)) return false;
       const payload = { key, data: value, updated_at: new Date().toISOString() };
       try {
-        if (state.supabaseClient) {
+        if (state.supabaseClient && !useKeepalive) {
           const { error } = await state.supabaseClient
             .from("prudhvi_store")
             .upsert(payload, { onConflict: "key" });
@@ -1220,6 +1211,7 @@ create policy "Allow public uploads project-images" on storage.objects
           const endpoint = `${state.supabaseCfg.url.replace(/\/+$/, "")}/rest/v1/prudhvi_store?on_conflict=key`;
           const resp = await fetch(endpoint, {
             method: "POST",
+            keepalive: Boolean(useKeepalive),
             headers: {
               "Content-Type": "application/json",
               "apikey": state.supabaseCfg.anonKey,
@@ -1234,6 +1226,20 @@ create policy "Allow public uploads project-images" on storage.objects
         }
       }
       return false;
+    }
+
+    function flushPendingChangesToSupabase(useKeepalive = true) {
+      if (!state.supabaseCfg || !state.supabaseCfg.url || !state.supabaseCfg.anonKey) return;
+      const keyMap = {
+        [KEYS.projects]: state.projects,
+        [KEYS.siteVisits]: state.siteVisits,
+        [KEYS.construction]: state.construction,
+        [KEYS.messages]: state.messages,
+        [KEYS.settings]: state.settings
+      };
+      Object.entries(keyMap).forEach(([k, v]) => {
+        pushKeyToSupabase(k, v, useKeepalive);
+      });
     }
 
     // Restating syncFromSupabase to surface exact database error messages and update sync status
@@ -1397,6 +1403,63 @@ create policy "Allow public uploads project-images" on storage.objects
         return (pub && pub.publicUrl) ? pub.publicUrl : compressedDataUrl;
       } catch (_err) {
         return compressedDataUrl;
+      }
+    }
+
+    // Inspects files in the Supabase Storage bucket and calculates localStorage size
+    async function checkSupabaseStorageUsage() {
+      const usageEl = document.getElementById("supabase-storage-usage-text");
+      if (!state.supabaseClient) {
+        initSupabaseClient();
+      }
+
+      // Measure approximate browser localStorage usage
+      let localBytes = 0;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          const v = localStorage.getItem(k) || "";
+          localBytes += (k.length + v.length) * 2;
+        }
+      } catch (_e) {}
+      const localKB = (localBytes / 1024).toFixed(1);
+
+      if (!state.supabaseClient) {
+        if (usageEl) {
+          usageEl.textContent = `Local Mode • Browser storage used: ~${localKB} KB (Connect Supabase to inspect bucket files).`;
+        }
+        showToast(`Browser local storage used: ~${localKB} KB`);
+        return;
+      }
+
+      try {
+        const bucket = (document.getElementById("sb-bucket").value || state.supabaseCfg.bucket || "project-images").trim() || "project-images";
+        const { data, error } = await state.supabaseClient.storage.from(bucket).list("projects", { limit: 100 });
+        if (error) {
+          if (usageEl) {
+            usageEl.textContent = `Could not read bucket "${bucket}" (${error.message}) • Browser storage used: ~${localKB} KB.`;
+          }
+          showToast(`Storage check failed: ${error.message}`, "error");
+          return;
+        }
+
+        const files = Array.isArray(data) ? data.filter(item => item && item.name) : [];
+        const totalBytes = files.reduce((sum, f) => sum + ((f.metadata && f.metadata.size) || 0), 0);
+        const totalMB = (totalBytes / (1024 * 1024)).toFixed(2);
+        // Supabase Free tier includes 1 GB (1024 MB) of Storage
+        const freeQuotaMB = 1024;
+        const remainingMB = Math.max(0, freeQuotaMB - parseFloat(totalMB)).toFixed(2);
+
+        const summary = `Bucket "${bucket}": ${files.length} file(s), ${totalMB} MB used (~${remainingMB} MB left of 1 GB Free tier) • Browser storage: ~${localKB} KB.`;
+        if (usageEl) {
+          usageEl.textContent = summary;
+        }
+        showToast(`${files.length} file(s) • ${totalMB} MB used in "${bucket}"`);
+      } catch (err) {
+        if (usageEl) {
+          usageEl.textContent = `Storage check error: ${err && err.message ? err.message : "Unknown error"}`;
+        }
+        showToast("Could not check Supabase Storage usage.", "error");
       }
     }
 
