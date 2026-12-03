@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRUDHVI INFRA | Building Your Vision, Creating Your Future</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#061224',
+              900: '#0A1D37',
+              800: '#122B4D',
+              700: '#1C3D6B',
+            },
+            gold: {
+              400: '#F0BC59',
+              500: '#E5A93C',
+              600: '#C98E24',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #0A1D37;
+      background-color: #FFFFFF;
+    }
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+    .hero-overlay {
+      background: linear-gradient(105deg, rgba(6, 18, 36, 0.92) 0%, rgba(10, 29, 55, 0.80) 58%, rgba(10, 29, 55, 0.42) 100%);
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0A1D37;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E5A93C;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-navy-900">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[110] flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. PUBLIC CUSTOMER VIEW                                               -->
+  <!-- ===================================================================== -->
+  <div id="customer-view" class="min-h-screen flex flex-col">
+
+    <!-- Top Utility Bar -->
+    <div class="bg-navy-950 text-slate-300 text-xs py-2 px-4 border-b border-white/10 hidden sm:block">
+      <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <div class="flex items-center gap-6">
+          <a id="top-phone-link" href="tel:9393042678" class="flex items-center gap-2 hover:text-gold-400 transition">
+            <svg class="w-3.5 h-3.5 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            <span id="top-phone-text">+91 9393042678</span>
+          </a>
+          <a id="top-email-link" href="mailto:prudhviinfrasales@gmail.com" class="flex items-center gap-2 hover:text-gold-400 transition">
+            <svg class="w-3.5 h-3.5 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            <span id="top-email-text">prudhviinfrasales@gmail.com</span>
+          </a>
+        </div>
+        <span class="text-gold-400 font-medium">Construction & Real Estate Development</span>
+      </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <!-- PRUDHVI INFRA Brand Logo -->
+          <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+            <div class="w-14 h-12 flex-shrink-0">
+              <svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Prudhvi Infra Logo">
+                <path d="M84 128 L84 68 L100 58 L100 118 Z" fill="#0A1D37"/>
+                <path d="M88 73 L96 68 L96 113 L88 118 Z" fill="#FFFFFF"/>
+                <path d="M105 115 L105 46 L124 34 L124 105 Z" fill="#0A1D37"/>
+                <path d="M110 51 L119 45 L119 100 L110 106 Z" fill="#FFFFFF"/>
+                <path d="M129 102 L129 30 L152 46 L152 92 Z" fill="#0A1D37"/>
+                <path d="M128 14 H185 C222 14 242 34 242 62 C242 86 226 102 196 106 L158 106 V82 H184 C202 82 212 74 212 61 C212 48 202 40 184 40 H156 V89 L128 101 V14 Z" fill="#0A1D37"/>
+                <path d="M128 122 L156 109 V146 H128 V122 Z" fill="#0A1D37"/>
+                <path d="M72 152 C125 112 215 92 252 68 C264 60 264 46 246 39 C272 44 278 65 258 81 C222 108 130 120 72 152 Z" fill="#E5A93C"/>
+                <path d="M142 134 L188 104 L256 146 H238 L188 115 L154 137 Z" fill="#0A1D37"/>
+                <rect x="179" y="128" width="8" height="8" fill="#E5A93C"/>
+                <rect x="190" y="128" width="8" height="8" fill="#E5A93C"/>
+                <rect x="179" y="139" width="8" height="8" fill="#E5A93C"/>
+                <rect x="190" y="139" width="8" height="8" fill="#E5A93C"/>
+                <text x="160" y="186" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="38" letter-spacing="4" fill="#0A1D37">PRUDHVI</text>
+                <line x1="42" y1="204" x2="104" y2="204" stroke="#E5A93C" stroke-width="3.5"/>
+                <text x="160" y="211" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="8" fill="#E5A93C">INFRA</text>
+                <line x1="216" y1="204" x2="278" y2="204" stroke="#E5A93C" stroke-width="3.5"/>
+              </svg>
+            </div>
+            <div>
+              <span class="block text-xl font-extrabold tracking-wider text-navy-900 leading-none">PRUDHVI</span>
+              <span class="block text-xs font-bold tracking-[0.35em] text-gold-500 mt-1">INFRA</span>
+            </div>
+          </a>
+
+          <!-- Desktop Nav -->
+          <nav class="hidden md:flex items-center gap-7">
+            <a href="#home" class="text-sm font-semibold text-navy-900 hover:text-gold-600 transition">Home</a>
+            <a href="#projects" class="text-sm font-semibold text-navy-900 hover:text-gold-600 transition">Projects</a>
+            <a href="#services" class="text-sm font-semibold text-navy-900 hover:text-gold-600 transition">Our Services</a>
+            <a href="#site-visit" class="text-sm font-semibold text-navy-900 hover:text-gold-600 transition">Book Visit</a>
+            <a href="#contact" class="text-sm font-semibold text-navy-900 hover:text-gold-600 transition">Contact</a>
+          </nav>
+
+          <!-- Desktop Builder Login Button -->
+          <div class="hidden md:flex items-center gap-3">
+            <button
+              type="button"
+              onclick="openBuilderPortal()"
+              class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold tracking-wide transition shadow-sm flex items-center gap-2"
+            >
+              <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+              </svg>
+              <span>Builder Login</span>
+            </button>
+          </div>
+
+          <!-- Mobile Hamburger -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="md:hidden p-2.5 rounded-xl text-navy-900 hover:bg-slate-100 focus:outline-none"
+            aria-label="Toggle Menu"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+        <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-navy-900 hover:bg-slate-50">Home</a>
+        <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-navy-900 hover:bg-slate-50">Projects</a>
+        <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-navy-900 hover:bg-slate-50">Our Services</a>
+        <a href="#site-visit" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-navy-900 hover:bg-slate-50">Book Visit</a>
+        <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-navy-900 hover:bg-slate-50">Contact</a>
+        <div class="pt-2">
+          <button
+            type="button"
+            onclick="closeMobileMenu(); openBuilderPortal();"
+            class="w-full py-3 px-4 rounded-xl bg-navy-900 text-white text-sm font-bold flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+            <span>Builder Login</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative min-h-[560px] lg:min-h-[620px] flex items-center overflow-hidden bg-navy-950">
+      <img
+        src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=2000&q=80"
+        onerror="this.src='https://placehold.co/1920x1080/0A1D37/E5A93C?text=PRUDHVI+INFRA'"
+        alt="Modern Residential & Commercial Building by Prudhvi Infra"
+        class="absolute inset-0 w-full h-full object-cover object-center opacity-60"
+      />
+      <div class="absolute inset-0 hero-overlay"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-gold-500/40 text-gold-400 text-xs sm:text-sm font-semibold tracking-wide mb-6">
+            <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+            PRUDHVI INFRA • CONSTRUCTION & REAL ESTATE
+          </div>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.15] tracking-tight mb-6">
+            Building Your Vision, <span class="text-gold-400">Creating Your Future.</span>
+          </h1>
+          <p class="text-lg sm:text-xl text-slate-200 leading-relaxed mb-9 max-w-2xl font-light">
+            From developing your land to finding your dream property, Prudhvi Infra brings your construction and real estate dreams to life.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <button
+              type="button"
+              onclick="openConstructionModal()"
+              class="px-8 py-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-base text-center transition shadow-lg shadow-gold-500/20 inline-flex items-center justify-center gap-2.5"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+              </svg>
+              <span>Build on Your Land</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PROJECTS SHOWCASE (DIRECTLY BELOW HERO — NEWEST AT THE TOP)        -->
+    <!-- =================================================================== -->
+    <section id="projects" class="py-16 lg:py-20 bg-slate-50 border-b border-slate-200/80 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Developed Properties</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900 mt-1.5">Our Projects</h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
+              Browse apartments, flats, and plots developed by Prudhvi Infra. Newly added builder projects appear first at the top of the list.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-filter="ALL" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white transition">All</button>
+            <button type="button" data-filter="Available" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-navy-900 border border-slate-200 hover:bg-slate-100 transition">Available</button>
+            <button type="button" data-filter="Reserved" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-navy-900 border border-slate-200 hover:bg-slate-100 transition">Reserved</button>
+            <button type="button" data-filter="Sold" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-navy-900 border border-slate-200 hover:bg-slate-100 transition">Sold</button>
+          </div>
+        </div>
+
+        <div id="public-projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- OUR SERVICES SECTION                                                -->
+    <!-- =================================================================== -->
+    <section id="services" class="py-16 lg:py-20 bg-white border-b border-slate-200/80 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Our Services</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900 mt-2">How Prudhvi Infra Serves You</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-2">
+            End-to-end construction for landowners and direct property development for buyers.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+          <!-- Service 1: Build on Your Land -->
+          <div class="bg-navy-900 text-white rounded-2xl p-8 sm:p-10 shadow-xl flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold uppercase tracking-wider mb-4">Service 1 • Construction Service</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-4">Build on Your Land</h3>
+              <ul class="space-y-2 text-sm text-gold-300 font-semibold mb-5">
+                <li>✓ Own a vacant plot?</li>
+                <li>✓ Want to construct an apartment or building?</li>
+                <li>✓ Looking for a professional construction team?</li>
+              </ul>
+              <p class="text-slate-300 text-sm leading-relaxed mb-8">
+                Contact Prudhvi Infra to discuss your land and building plans. We assist you from architectural planning and structural engineering to quality execution and turnkey delivery.
+              </p>
+            </div>
+            <div>
+              <button
+                type="button"
+                onclick="openConstructionModal()"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm transition shadow-md"
+              >
+                Request Construction Consultation
+              </button>
+            </div>
+          </div>
+
+          <!-- Service 2: Developed Properties for Sale -->
+          <div class="bg-slate-50 rounded-2xl p-8 sm:p-10 border border-slate-200 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-navy-900/10 text-navy-900 text-xs font-bold uppercase tracking-wider mb-4">Service 2 • Property Sales</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-navy-900 mb-4">Developed Properties for Sale</h3>
+              <ul class="space-y-2 text-sm text-navy-900 font-semibold mb-5">
+                <li>✓ Apartments, flats, and plots developed by Prudhvi Infra</li>
+                <li>✓ Clear unit dimensions, floor details, amenities, and pricing</li>
+                <li>✓ Instant updates whenever new projects or units are published</li>
+              </ul>
+              <p class="text-slate-600 text-sm leading-relaxed mb-8">
+                Explore our active and completed developments in the Projects section above, inspect individual units, or book a free guided site visit.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <a href="#projects" class="px-6 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition">
+                Browse Projects
+              </a>
+              <a href="#site-visit" class="px-6 py-3.5 rounded-xl border border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white font-bold text-sm transition">
+                Book Free Site Visit
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- FREE SITE VISIT BOOKING SECTION                                     -->
+    <!-- =================================================================== -->
+    <section id="site-visit" class="py-16 lg:py-20 bg-slate-50 border-b border-slate-200/80 scroll-mt-20">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Site Visit</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900 mt-2">Book a Free Site Visit</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-2">
+            Pick your preferred project, visit date, and time slot. Your booking is saved and visible to the builder.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-slate-200">
+          <form id="site-visit-form" class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Full Name *</label>
+                <input type="text" id="sv-name" required placeholder="Your full name" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-navy-900 outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Mobile Number *</label>
+                <input type="tel" id="sv-phone" required placeholder="e.g., 9876543210" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-navy-900 outline-none text-sm" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Email Address *</label>
+                <input type="email" id="sv-email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-navy-900 outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Select Project *</label>
+                <select id="sv-project" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-navy-900 outline-none text-sm">
+                  <!-- Populated dynamically -->
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-5">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Preferred Visit Date *</label>
+                <input type="date" id="sv-date" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-navy-900 outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Preferred Visit Time *</label>
+                <select id="sv-time" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-navy-900 outline-none text-sm">
+                  <option value="10:00 AM - 11:30 AM">10:00 AM – 11:30 AM</option>
+                  <option value="11:30 AM - 01:00 PM">11:30 AM – 01:00 PM</option>
+                  <option value="03:00 PM - 04:30 PM">03:00 PM – 04:30 PM</option>
+                  <option value="04:30 PM - 06:00 PM">04:30 PM – 06:00 PM</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Number of Visitors *</label>
+                <input type="number" id="sv-visitors" min="1" max="20" value="2" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-navy-900 outline-none text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Additional Message</label>
+              <textarea id="sv-message" rows="2" placeholder="Any preferred flat/plot or questions..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-navy-900 outline-none text-sm"></textarea>
+            </div>
+
+            <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm transition shadow-md">
+              Book Free Site Visit
+            </button>
+          </form>
+
+          <div id="sv-confirmation" class="hidden text-center py-8 space-y-4">
+            <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
+            <h3 class="font-display text-2xl font-bold text-navy-900">Free Site Visit Booked!</h3>
+            <p id="sv-confirmation-details" class="text-slate-600 text-sm max-w-lg mx-auto leading-relaxed"></p>
+            <button type="button" onclick="resetSiteVisitForm()" class="px-6 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-bold hover:bg-navy-800">
+              Book Another Site Visit
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CONTACT / SEND US A MESSAGE SECTION                                 -->
+    <!-- =================================================================== -->
+    <section id="contact" class="py-16 lg:py-20 bg-white scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Contact Us</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900 mt-2">Send Us a Message</h2>
+          <p class="text-slate-600 mt-2">Reach out to Prudhvi Infra directly for property details, pricing, or construction queries.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8">
+          <!-- Contact Info Card -->
+          <div class="lg:col-span-5 bg-navy-900 text-white rounded-2xl p-8 flex flex-col justify-between shadow-xl">
+            <div>
+              <h3 class="font-display text-2xl font-bold text-white mb-1">PRUDHVI INFRA</h3>
+              <p class="text-slate-300 text-sm mb-8">Sales & Construction Information Desk</p>
+
+              <div class="space-y-6">
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-xs uppercase tracking-wider text-slate-400 block">Phone Number</span>
+                    <a id="contact-phone-link" href="tel:9393042678" class="text-lg font-bold text-white hover:text-gold-400 transition">9393042678</a>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-xs uppercase tracking-wider text-slate-400 block">Email Address</span>
+                    <a id="contact-email-link" href="mailto:prudhviinfrasales@gmail.com" class="text-base font-semibold text-white hover:text-gold-400 transition break-all">prudhviinfrasales@gmail.com</a>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-xs uppercase tracking-wider text-slate-400 block">Office Address</span>
+                    <p id="contact-address-text" class="text-sm text-slate-200 mt-0.5">Hyderabad, Telangana, India</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-white/10">
+              <a
+                id="whatsapp-btn"
+                href="https://wa.me/919393042678?text=Hello%20Prudhvi%20Infra%2C%20I%20would%20like%20to%20enquire%20about%20your%20projects%20and%20construction%20services."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition flex items-center justify-center gap-2.5 shadow-lg"
+              >
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                <span>Chat on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Send Us a Message Form -->
+          <div class="lg:col-span-7 bg-slate-50 rounded-2xl p-8 border border-slate-200">
+            <h3 class="font-display text-2xl font-bold text-navy-900 mb-6">Send Us a Message</h3>
+            <form id="contact-enquiry-form" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Your Name *</label>
+                  <input type="text" id="ce-name" required placeholder="Full Name" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-navy-900 outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Phone Number *</label>
+                  <input type="tel" id="ce-phone" required placeholder="Mobile Number" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-navy-900 outline-none text-sm" />
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Email Address *</label>
+                  <input type="email" id="ce-email" required placeholder="Email Address" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-navy-900 outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Subject / Project</label>
+                  <input type="text" id="ce-subject" placeholder="Enquiry Subject or Project Name" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-navy-900 outline-none text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Message *</label>
+                <textarea id="ce-message" rows="4" required placeholder="Write your message for Prudhvi Infra..." class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-navy-900 outline-none text-sm"></textarea>
+              </div>
+              <button type="submit" class="px-8 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition shadow-sm">
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy-950 text-slate-400 py-10 border-t border-white/10 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="font-extrabold tracking-wider text-white text-sm">PRUDHVI</span>
+          <span class="font-bold tracking-[0.3em] text-gold-500 text-xs">INFRA</span>
+          <span class="ml-2">© <span id="current-year"></span> All rights reserved.</span>
+        </div>
+        <button type="button" onclick="openBuilderPortal()" class="text-slate-400 hover:text-gold-400 font-semibold transition">
+          Builder Portal Login
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CUSTOMER MODALS                                                       -->
+  <!-- ===================================================================== -->
+
+  <!-- Build on Your Land Consultation Modal -->
+  <div id="construction-modal" class="fixed inset-0 z-50 hidden bg-navy-950/75 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+        <button type="button" onclick="closeConstructionModal()" class="absolute top-5 right-5 p-2 rounded-lg text-slate-400 hover:text-navy-900 hover:bg-slate-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Build on Your Land</span>
+        <h3 class="font-display text-2xl sm:text-3xl font-bold text-navy-900 mt-1 mb-2">Request Construction Consultation</h3>
+        <p class="text-slate-600 text-sm mb-6">Submit your plot and construction requirements directly to Prudhvi Infra.</p>
+
+        <form id="construction-request-form" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Customer Name *</label>
+              <input type="text" id="cr-name" required placeholder="Your Full Name" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Phone Number *</label>
+              <input type="tel" id="cr-phone" required placeholder="Mobile Number" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-sm" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Email Address *</label>
+              <input type="email" id="cr-email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Land Location *</label>
+              <input type="text" id="cr-location" required placeholder="Area / City / Landmark" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-sm" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Land Size (sq. yds / sq. ft) *</label>
+              <input type="text" id="cr-size" required placeholder="e.g., 300 Sq. Yards" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Type of Construction Required *</label>
+              <select id="cr-type" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-sm bg-white">
+                <option value="Residential Apartment Building">Residential Apartment Building</option>
+                <option value="Independent House / Duplex">Independent House / Duplex</option>
+                <option value="Commercial Complex">Commercial Complex</option>
+                <option value="Turnkey / Joint Development">Turnkey / Joint Development</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Additional Requirements</label>
+            <textarea id="cr-requirements" rows="3" placeholder="Floors required, Vastu notes, budget or schedule..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-sm"></textarea>
+          </div>
+
+          <div class="pt-2 flex justify-end gap-3">
+            <button type="button" onclick="closeConstructionModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">Cancel</button>
+            <button type="submit" class="px-7 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-md">Submit Request</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Details Modal -->
+  <div id="project-details-modal" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="bg-white rounded-2xl max-w-5xl w-full overflow-hidden shadow-2xl border border-slate-200 relative my-6">
+        <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+          <div>
+            <span id="pd-status-badge" class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-gold-500 text-navy-950 mb-1">Available</span>
+            <h3 id="pd-title" class="font-display text-xl sm:text-2xl font-bold">Project Name</h3>
+          </div>
+          <button type="button" onclick="closeProjectDetailsModal()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="p-6 sm:p-8 max-h-[82vh] overflow-y-auto space-y-8">
+          <div class="grid lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-9 rounded-xl overflow-hidden bg-slate-100 h-64 sm:h-96 border border-slate-200">
+              <img id="pd-main-image" src="" alt="Project Image" class="w-full h-full object-cover" />
+            </div>
+            <div id="pd-thumbnails" class="lg:col-span-3 flex lg:flex-col gap-2.5 overflow-x-auto lg:overflow-y-auto max-h-96"></div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-xs text-slate-500 block">Location</span>
+              <span id="pd-location" class="font-bold text-navy-900 text-sm mt-1 block">-</span>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-xs text-slate-500 block">Total Land Area</span>
+              <span id="pd-land-area" class="font-bold text-navy-900 text-sm mt-1 block">-</span>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-xs text-slate-500 block">Floors / Structure</span>
+              <span id="pd-floors" class="font-bold text-navy-900 text-sm mt-1 block">-</span>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-xs text-slate-500 block">Price / Starting</span>
+              <span id="pd-price-display" class="font-bold text-emerald-700 text-sm mt-1 block">-</span>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-8">
+            <div class="md:col-span-7">
+              <h4 class="font-display text-xl font-bold text-navy-900 mb-3">Project Overview & Construction Details</h4>
+              <p id="pd-description" class="text-slate-600 text-sm leading-relaxed whitespace-pre-line"></p>
+            </div>
+            <div class="md:col-span-5">
+              <h4 class="font-display text-xl font-bold text-navy-900 mb-3">Amenities & Facilities</h4>
+              <div id="pd-amenities" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-display text-xl font-bold text-navy-900 mb-3">Flats / Plots Details</h4>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-navy-900 text-white text-xs uppercase tracking-wider">
+                    <th class="py-3 px-4">Unit / Plot No.</th>
+                    <th class="py-3 px-4">Rooms / Type</th>
+                    <th class="py-3 px-4">Size</th>
+                    <th class="py-3 px-4">Floor</th>
+                    <th class="py-3 px-4">Price</th>
+                    <th class="py-3 px-4">Availability</th>
+                  </tr>
+                </thead>
+                <tbody id="pd-units-tbody" class="divide-y divide-slate-200 bg-white"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row gap-4 justify-end">
+            <button
+              type="button"
+              id="pd-enquire-btn"
+              class="px-6 py-3.5 rounded-xl border-2 border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white font-bold text-sm transition text-center"
+            >
+              Enquire About This Property
+            </button>
+            <button
+              type="button"
+              id="pd-book-visit-btn"
+              class="px-7 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm transition shadow-md text-center"
+            >
+              Book a Free Site Visit
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. BUILDER LOGIN & BUILDER WORKSPACE VIEW                             -->
+  <!-- ===================================================================== -->
+  <div id="builder-view" class="hidden min-h-screen bg-slate-100 flex flex-col">
+
+    <!-- BUILDER LOGIN SCREEN -->
+    <div id="builder-login-screen" class="min-h-screen flex items-center justify-center bg-navy-950 px-4 py-12">
+      <div class="max-w-md w-full bg-white rounded-2xl p-8 sm:p-10 shadow-2xl border border-slate-200">
+        <div class="text-center mb-8">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-navy-900 text-gold-400 mb-4 shadow-md">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <h1 class="font-display text-2xl font-bold text-navy-900">PRUDHVI INFRA</h1>
+          <p class="text-xs font-bold uppercase tracking-widest text-gold-600 mt-1">Builder Login</p>
+        </div>
+
+        <form id="builder-login-form" class="space-y-5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-2">User ID / Gmail</label>
+            <input
+              type="email"
+              id="builder-userid"
+              required
+              autocomplete="username"
+              placeholder="Enter builder Gmail ID"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 outline-none text-sm"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-2">Password</label>
+            <input
+              type="password"
+              id="builder-password"
+              required
+              autocomplete="current-password"
+              placeholder="Enter builder password"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 outline-none text-sm"
+            />
+          </div>
+
+          <div id="builder-login-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
+            Invalid User ID or Password. Please check your credentials and try again.
+          </div>
+
+          <button type="submit" id="builder-login-submit" class="w-full py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition shadow-md">
+            Sign In to Builder Workspace
+          </button>
+        </form>
+
+        <div class="mt-6 pt-5 border-t border-slate-200 text-center">
+          <button type="button" onclick="exitBuilderToPublic()" class="text-xs font-semibold text-slate-500 hover:text-navy-900 transition">
+            ← Back to Customer Website
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUTHENTICATED BUILDER WORKSPACE -->
+    <div id="builder-workspace-screen" class="hidden min-h-screen flex flex-col">
+      <header class="bg-navy-950 text-white border-b border-white/10 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="font-extrabold tracking-wider text-lg text-white">PRUDHVI <span class="text-gold-400">INFRA</span></span>
+            <span class="hidden sm:inline-block px-2.5 py-0.5 rounded bg-gold-500/20 text-gold-400 text-[11px] font-bold uppercase tracking-wider">Builder Workspace</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="exitBuilderToPublic()" class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-slate-200 transition">
+              View Customer Site
+            </button>
+            <button type="button" onclick="logoutBuilder()" class="px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-xs font-bold text-white transition">
+              Logout
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1">
+        <!-- Metrics Summary -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Total Projects</span>
+            <span id="metric-total-projects" class="text-2xl font-extrabold text-navy-900 mt-1 block">0</span>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 block">Available Properties</span>
+            <span id="metric-available-props" class="text-2xl font-extrabold text-emerald-700 mt-1 block">0</span>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">Sold Properties</span>
+            <span id="metric-sold-props" class="text-2xl font-extrabold text-navy-900 mt-1 block">0</span>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600 block">Site Visit Bookings</span>
+            <span id="metric-site-visits" class="text-2xl font-extrabold text-navy-900 mt-1 block">0</span>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 block">Construction Requests</span>
+            <span id="metric-construction-reqs" class="text-2xl font-extrabold text-navy-900 mt-1 block">0</span>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-purple-600 block">Customer Messages</span>
+            <span id="metric-customer-msgs" class="text-2xl font-extrabold text-navy-900 mt-1 block">0</span>
+          </div>
+        </div>
+
+        <!-- Workspace Tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-4 mb-8">
+          <button type="button" onclick="switchBuilderTab('upload-project')" id="btab-btn-upload-project" class="btab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white transition">
+            + Upload New Project
+          </button>
+          <button type="button" onclick="switchBuilderTab('manage-projects')" id="btab-btn-manage-projects" class="btab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-navy-900 border border-slate-200 hover:bg-slate-50 transition">
+            Manage Projects
+          </button>
+          <button type="button" onclick="switchBuilderTab('customer-contacts')" id="btab-btn-customer-contacts" class="btab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-navy-900 border border-slate-200 hover:bg-slate-50 transition">
+            Customer Messages
+          </button>
+          <button type="button" onclick="switchBuilderTab('site-visits')" id="btab-btn-site-visits" class="btab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-navy-900 border border-slate-200 hover:bg-slate-50 transition">
+            Site Visit Bookings
+          </button>
+          <button type="button" onclick="switchBuilderTab('construction')" id="btab-btn-construction" class="btab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-navy-900 border border-slate-200 hover:bg-slate-50 transition">
+            Build on Land Requests
+          </button>
+          <button type="button" onclick="switchBuilderTab('settings')" id="btab-btn-settings" class="btab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-navy-900 border border-slate-200 hover:bg-slate-50 transition">
+            Office Contact Info
+          </button>
+        </div>
+
+        <!-- BUILDER TAB 1: UPLOAD / EDIT PROJECT -->
+        <div id="btab-upload-project" class="btab-panel">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm max-w-4xl">
+            <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-200">
+              <div>
+                <h2 id="builder-project-form-title" class="font-display text-2xl font-bold text-navy-900">Upload New Project</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Published projects immediately appear first at the top of the customer Projects section.</p>
+              </div>
+              <button type="button" onclick="resetBuilderProjectForm()" class="text-xs font-semibold text-slate-500 hover:text-navy-900">Clear Form</button>
+            </div>
+
+            <form id="builder-project-form" class="space-y-6">
+              <input type="hidden" id="edit-project-id" value="" />
+
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Project Name *</label>
+                  <input type="text" id="bp-name" required placeholder="e.g., Prudhvi Signature Towers" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Project Location *</label>
+                  <input type="text" id="bp-location" required placeholder="e.g., Gachibowli, Hyderabad" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-sm" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-4 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Total Land Area *</label>
+                  <input type="text" id="bp-land-area" required placeholder="e.g., 1,500 Sq. Yds" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Total Floors *</label>
+                  <input type="text" id="bp-floors" required placeholder="e.g., Stilt + 5 Floors" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Starting Price *</label>
+                  <input type="text" id="bp-price" required placeholder="e.g., ₹85 Lakhs" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Availability Status *</label>
+                  <select id="bp-status" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-sm bg-white">
+                    <option value="Available">Available</option>
+                    <option value="Reserved">Reserved</option>
+                    <option value="Sold">Sold</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Project Description & Specifications *</label>
+                <textarea id="bp-description" rows="3" required placeholder="Enter full property description, construction quality, approvals, and highlights..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-sm"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Amenities & Facilities (Comma Separated)</label>
+                <input type="text" id="bp-amenities" placeholder="e.g., Lift, Car Parking, Power Backup, CCTV, Clubhouse" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-sm" />
+              </div>
+
+              <!-- Images Section -->
+              <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-navy-900">Project Images *</label>
+                    <p class="text-xs text-slate-500">Upload photos from your device or add image URLs.</p>
+                  </div>
+                  <label class="cursor-pointer px-4 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition inline-flex items-center gap-2 w-fit">
+                    <span>Upload Photos</span>
+                    <input type="file" id="bp-image-files" accept="image/*" multiple class="hidden" onchange="handleImageFileUpload(event)" />
+                  </label>
+                </div>
+
+                <div class="flex gap-2">
+                  <input type="url" id="bp-image-url-input" placeholder="Paste image URL (https://...)" class="flex-1 px-3.5 py-2 rounded-lg border border-slate-300 text-xs bg-white outline-none" />
+                  <button type="button" onclick="addImageUrl()" class="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-navy-900 font-bold text-xs">Add URL</button>
+                </div>
+
+                <div id="bp-images-preview" class="grid grid-cols-3 sm:grid-cols-5 gap-3"></div>
+              </div>
+
+              <!-- Flats / Plots Inventory -->
+              <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h4 class="text-sm font-bold text-navy-900">Flats / Plots Units</h4>
+                    <p class="text-xs text-slate-500">Add individual flats or plots with size, rooms, floor, price, and status.</p>
+                  </div>
+                  <button type="button" onclick="addUnitRow()" class="px-3.5 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs">
+                    + Add Flat / Plot
+                  </button>
+                </div>
+
+                <div id="bp-units-container" class="space-y-3"></div>
+              </div>
+
+              <div class="flex justify-end gap-3 pt-4 border-t border-slate-200">
+                <button type="button" onclick="switchBuilderTab('manage-projects')" class="px-6 py-3 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm">Cancel</button>
+                <button type="submit" class="px-8 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-md">
+                  Publish Project
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- BUILDER TAB 2: MANAGE PROJECTS -->
+        <div id="btab-manage-projects" class="btab-panel hidden space-y-6">
+          <div class="flex justify-between items-center">
+            <h2 class="font-display text-2xl font-bold text-navy-900">Published Projects</h2>
+            <button type="button" onclick="startNewProjectInBuilder()" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs sm:text-sm">
+              + Upload New Project
+            </button>
+          </div>
+          <div id="builder-projects-list" class="grid md:grid-cols-2 gap-6"></div>
+        </div>
+
+        <!-- BUILDER TAB 3: CUSTOMER MESSAGES (WHO CONTACTED PRUDHVI INFRA) -->
+        <div id="btab-customer-contacts" class="btab-panel hidden space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display text-2xl font-bold text-navy-900">Customer Messages ("Send Us a Message")</h2>
+              <p class="text-xs text-slate-500">Everyone who contacted Prudhvi Infra through the contact form is listed here with their details.</p>
+            </div>
+          </div>
+          <div id="builder-contacts-list" class="grid md:grid-cols-2 gap-5"></div>
+        </div>
+
+        <!-- BUILDER TAB 4: SITE VISIT BOOKINGS -->
+        <div id="btab-site-visits" class="btab-panel hidden space-y-4">
+          <h2 class="font-display text-2xl font-bold text-navy-900">Free Site Visit Bookings</h2>
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-navy-900 text-white text-xs uppercase tracking-wider">
+                  <th class="py-3.5 px-4">Customer</th>
+                  <th class="py-3.5 px-4">Project</th>
+                  <th class="py-3.5 px-4">Date & Time</th>
+                  <th class="py-3.5 px-4">Visitors & Notes</th>
+                  <th class="py-3.5 px-4">Status</th>
+                </tr>
+              </thead>
+              <tbody id="builder-site-visits-tbody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- BUILDER TAB 5: BUILD ON YOUR LAND REQUESTS -->
+        <div id="btab-construction" class="btab-panel hidden space-y-4">
+          <h2 class="font-display text-2xl font-bold text-navy-900">Build on Your Land – Construction Requests</h2>
+          <div id="builder-construction-list" class="grid md:grid-cols-2 gap-5"></div>
+        </div>
+
+        <!-- BUILDER TAB 6: OFFICE CONTACT INFO -->
+        <div id="btab-settings" class="btab-panel hidden">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm max-w-2xl">
+            <h2 class="font-display text-2xl font-bold text-navy-900 mb-2">Company Contact Details</h2>
+            <p class="text-xs text-slate-500 mb-6">Update phone, email, and office address shown on the public website.</p>
+            <form id="company-settings-form" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Phone Number *</label>
+                <input type="text" id="set-phone" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Email Address *</label>
+                <input type="email" id="set-email" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Office Address *</label>
+                <textarea id="set-address" rows="2" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none"></textarea>
+              </div>
+              <button type="submit" class="px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm">
+                Save Contact Info
+              </button>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. CREDENTIALS & STORAGE KEYS
+    // -----------------------------------------------------------------------
+    const BUILDER_USER_ID = "prudhviinfrasales@gmail.com";
+    const BUILDER_PASSWORD = "prudhvi@2026";
+
+    const KEYS = {
+      projects: "prudhvi_infra_projects_v1",
+      siteVisits: "prudhvi_infra_site_visits_v1",
+      construction: "prudhvi_infra_construction_v1",
+      messages: "prudhvi_infra_messages_v1",
+      settings: "prudhvi_infra_settings_v1",
+      session: "prudhvi_infra_builder_auth_v1"
+    };
+
+    const DEFAULT_SETTINGS = {
+      phone: "9393042678",
+      email: "prudhviinfrasales@gmail.com",
+      address: "Hyderabad, Telangana, India"
+    };
+
+    const SAMPLE_PROJECTS = [
+      {
+        id: "proj_sample_1",
+        name: "Prudhvi Royale Residency",
+        location: "Kompally, Hyderabad",
+        landArea: "1,800 Sq. Yds",
+        floors: "Stilt + 5 Floors",
+        price: "₹78 Lakhs onwards",
+        status: "Available",
+        description: "Premium 2 & 3 BHK residential apartments engineered with RCC framed structure, Vastu-compliant floor plans, and modern lifestyle amenities.",
+        amenities: ["24/7 Security & CCTV", "Automatic Lift", "Covered Car Parking", "Power Backup", "Rainwater Harvesting"],
+        images: [
+          "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1400&q=80",
+          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=80"
+        ],
+        units: [
+          { unitNo: "Flat 101", rooms: "2 BHK", size: "1,180 Sq. Ft.", floor: "1st Floor", price: "₹78 Lakhs", status: "Available" },
+          { unitNo: "Flat 202", rooms: "3 BHK", size: "1,560 Sq. Ft.", floor: "2nd Floor", price: "₹98 Lakhs", status: "Available" },
+          { unitNo: "Flat 301", rooms: "3 BHK", size: "1,610 Sq. Ft.", floor: "3rd Floor", price: "₹1.02 Cr", status: "Reserved" }
+        ],
+        createdAt: 1730000000000
+      }
+    ];
+
+    const state = {
+      projects: [],
+      siteVisits: [],
+      construction: [],
+      messages: [],
+      settings: { ...DEFAULT_SETTINGS },
+      activeFilter: "ALL",
+      activeRoute: "public",
+      isBuilderLoggedIn: false,
+      formImages: []
+    };
+
+    function verifyBuilderCredentials(rawUserId, rawPassword) {
+      const normalizedUser = String(rawUserId || "").trim().toLowerCase();
+      const normalizedPass = String(rawPassword || "").trim();
+      return normalizedUser === BUILDER_USER_ID && normalizedPass === BUILDER_PASSWORD;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg, type = "success") {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      const style = type === "error"
+        ? "bg-red-600 text-white"
+        : "bg-navy-900 text-white border border-gold-500/40";
+      el.className = `${style} px-5 py-3.5 rounded-xl shadow-xl text-sm font-medium flex items-center justify-between gap-3 pointer-events-auto`;
+      el.innerHTML = `<span>${escapeHtml(msg)}</span><button type="button" class="text-white/70 hover:text-white text-lg leading-none" onclick="this.parentElement.remove()">&times;</button>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3800);
+    }
+
+    function loadData() {
+      const savedProjects = localStorage.getItem(KEYS.projects);
+      state.projects = savedProjects ? JSON.parse(savedProjects) : [...SAMPLE_PROJECTS];
+      if (!savedProjects) {
+        localStorage.setItem(KEYS.projects, JSON.stringify(state.projects));
+      }
+      state.siteVisits = JSON.parse(localStorage.getItem(KEYS.siteVisits) || "[]");
+      state.construction = JSON.parse(localStorage.getItem(KEYS.construction) || "[]");
+      state.messages = JSON.parse(localStorage.getItem(KEYS.messages) || "[]");
+      const savedSettings = localStorage.getItem(KEYS.settings);
+      state.settings = savedSettings ? JSON.parse(savedSettings) : { ...DEFAULT_SETTINGS };
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(KEYS.projects, JSON.stringify(state.projects));
+        localStorage.setItem(KEYS.siteVisits, JSON.stringify(state.siteVisits));
+        localStorage.setItem(KEYS.construction, JSON.stringify(state.construction));
+        localStorage.setItem(KEYS.messages, JSON.stringify(state.messages));
+        localStorage.setItem(KEYS.settings, JSON.stringify(state.settings));
+      } catch (e) {
+        showToast("Storage limit reached. Try using smaller or fewer uploaded photos.", "error");
+      }
+    }
+
+    // Newest projects always appear at the starting / top of the list
+    function getSortedProjects() {
+      return [...state.projects].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. VIEW NAVIGATION & BUILDER AUTHENTICATION
+    // -----------------------------------------------------------------------
+    function openBuilderPortal() {
+      state.activeRoute = "admin";
+      try {
+        window.location.hash = "#/admin/login";
+      } catch (_err) {
+        // Ignore hash restriction in sandboxed frames
+      }
+      applyRouteView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function exitBuilderToPublic() {
+      state.activeRoute = "public";
+      if (window.location.hash.startsWith("#/admin")) {
+        try {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        } catch (_err) {
+          try {
+            window.location.hash = "";
+          } catch (_e2) {}
+        }
+      }
+      applyRouteView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function applyRouteView() {
+      const wantsBuilder = state.activeRoute === "admin" || window.location.hash.startsWith("#/admin");
+      const customerView = document.getElementById("customer-view");
+      const builderView = document.getElementById("builder-view");
+      const loginScreen = document.getElementById("builder-login-screen");
+      const workspaceScreen = document.getElementById("builder-workspace-screen");
+
+      if (!wantsBuilder) {
+        customerView.classList.remove("hidden");
+        builderView.classList.add("hidden");
+        renderPublicProjects();
+        populateProjectDropdown();
+        applyContactSettingsToUI();
+        return;
+      }
+
+      customerView.classList.add("hidden");
+      builderView.classList.remove("hidden");
+
+      const validSession = state.isBuilderLoggedIn || sessionStorage.getItem(KEYS.session) === "authenticated";
+      if (validSession) {
+        state.isBuilderLoggedIn = true;
+        loginScreen.classList.add("hidden");
+        workspaceScreen.classList.remove("hidden");
+        renderBuilderWorkspace();
+      } else {
+        state.isBuilderLoggedIn = false;
+        loginScreen.classList.remove("hidden");
+        workspaceScreen.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("builder-login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const userId = document.getElementById("builder-userid").value;
+      const password = document.getElementById("builder-password").value;
+      const errBox = document.getElementById("builder-login-error");
+
+      if (verifyBuilderCredentials(userId, password)) {
+        errBox.classList.add("hidden");
+        state.isBuilderLoggedIn = true;
+        state.activeRoute = "admin";
+        try {
+          sessionStorage.setItem(KEYS.session, "authenticated");
+        } catch (_err) {}
+        document.getElementById("builder-password").value = "";
+        showToast("Welcome to Prudhvi Infra Builder Workspace");
+        applyRouteView();
+      } else {
+        errBox.classList.remove("hidden");
+        showToast("Invalid User ID or Password", "error");
+      }
+    });
+
+    function logoutBuilder() {
+      try {
+        sessionStorage.removeItem(KEYS.session);
+      } catch (_err) {}
+      state.isBuilderLoggedIn = false;
+      exitBuilderToPublic();
+      showToast("Logged out of Builder Workspace");
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. PUBLIC RENDERING (PROJECTS FIRST, SITE VISIT, CONTACT)
+    // -----------------------------------------------------------------------
+    function applyContactSettingsToUI() {
+      const { phone, email, address } = state.settings;
+      const digits = phone.replace(/\D/g, "") || "9393042678";
+      const waNumber = digits.length === 10 ? "91" + digits : digits;
+
+      document.getElementById("top-phone-text").textContent = `+91 ${digits.slice(-10)}`;
+      document.getElementById("top-phone-link").href = `tel:${digits}`;
+      document.getElementById("top-email-text").textContent = email;
+      document.getElementById("top-email-link").href = `mailto:${email}`;
+
+      document.getElementById("contact-phone-link").textContent = phone;
+      document.getElementById("contact-phone-link").href = `tel:${digits}`;
+      document.getElementById("contact-email-link").textContent = email;
+      document.getElementById("contact-email-link").href = `mailto:${email}`;
+      document.getElementById("contact-address-text").textContent = address;
+
+      const waText = encodeURIComponent("Hello Prudhvi Infra, I would like to enquire about your projects and construction services.");
+      document.getElementById("whatsapp-btn").href = `https://wa.me/${waNumber}?text=${waText}`;
+
+      document.getElementById("set-phone").value = phone;
+      document.getElementById("set-email").value = email;
+      document.getElementById("set-address").value = address;
+    }
+
+    function getStatusBadgeClass(status) {
+      if (status === "Available") return "bg-emerald-100 text-emerald-800 border border-emerald-200";
+      if (status === "Reserved") return "bg-amber-100 text-amber-800 border border-amber-200";
+      return "bg-slate-200 text-slate-800 border border-slate-300";
+    }
+
+    function renderPublicProjects() {
+      const grid = document.getElementById("public-projects-grid");
+      const sorted = getSortedProjects();
+      const filtered = state.activeFilter === "ALL"
+        ? sorted
+        : sorted.filter(p => p.status === state.activeFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-slate-200">
+            <p class="text-slate-600 font-medium">No projects found for this filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((proj, idx) => {
+        const coverImg = (proj.images && proj.images[0]) || "https://placehold.co/800x500/0A1D37/E5A93C?text=PRUDHVI+INFRA";
+        const availUnits = (proj.units || []).filter(u => u.status === "Available").length;
+        const isLatest = idx === 0 && state.activeFilter === "ALL";
+
+        return `
+          <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition duration-300 flex flex-col">
+            <div class="relative h-56 bg-navy-900 overflow-hidden">
+              <img
+                src="${escapeHtml(coverImg)}"
+                onerror="this.src='https://placehold.co/800x500/0A1D37/E5A93C?text=PRUDHVI+INFRA'"
+                alt="${escapeHtml(proj.name)}"
+                class="w-full h-full object-cover hover:scale-105 transition duration-500"
+              />
+              <div class="absolute top-3 left-3 flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-bold ${getStatusBadgeClass(proj.status)}">${escapeHtml(proj.status)}</span>
+                ${isLatest ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-gold-500 text-navy-950">Latest</span>` : ""}
+              </div>
+              <div class="absolute bottom-3 right-3 px-3 py-1 rounded-lg bg-navy-950/85 text-gold-400 text-xs font-bold">
+                ${escapeHtml(proj.price || "Price on Request")}
+              </div>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-xl font-bold text-navy-900">${escapeHtml(proj.name)}</h3>
+                <p class="text-xs font-semibold text-gold-600 mt-1 flex items-center gap-1">
+                  <span>📍</span>
+                  <span>${escapeHtml(proj.location)}</span>
+                </p>
+                <p class="text-slate-600 text-sm mt-3 line-clamp-2">${escapeHtml(proj.description)}</p>
+
+                <div class="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-slate-100 text-xs">
+                  <div>
+                    <span class="text-slate-400 block">Land Area</span>
+                    <span class="font-bold text-navy-900">${escapeHtml(proj.landArea)}</span>
+                  </div>
+                  <div>
+                    <span class="text-slate-400 block">Available Units</span>
+                    <span class="font-bold text-emerald-700">${availUnits} / ${(proj.units || []).length}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  onclick="openProjectDetails('${escapeHtml(proj.id)}')"
+                  class="w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold transition text-center"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          b.className = "filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-navy-900 border border-slate-200 hover:bg-slate-100 transition";
+        });
+        btn.className = "filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white transition";
+        renderPublicProjects();
+      });
+    });
+
+    function populateProjectDropdown(selectedId = "") {
+      const select = document.getElementById("sv-project");
+      const sorted = getSortedProjects();
+      if (sorted.length === 0) {
+        select.innerHTML = `<option value="General Project Tour">General Project Tour</option>`;
+        return;
+      }
+      select.innerHTML = sorted.map(p =>
+        `<option value="${escapeHtml(p.name)}" ${p.name === selectedId ? "selected" : ""}>${escapeHtml(p.name)} — ${escapeHtml(p.location)}</option>`
+      ).join("");
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. PROJECT DETAILS MODAL
+    // -----------------------------------------------------------------------
+    function openProjectDetails(projectId) {
+      const proj = state.projects.find(p => p.id === projectId);
+      if (!proj) return;
+
+      document.getElementById("pd-title").textContent = proj.name;
+      document.getElementById("pd-status-badge").textContent = proj.status;
+      document.getElementById("pd-location").textContent = proj.location;
+      document.getElementById("pd-land-area").textContent = proj.landArea;
+      document.getElementById("pd-floors").textContent = proj.floors;
+      document.getElementById("pd-price-display").textContent = proj.price || "Contact for Price";
+      document.getElementById("pd-description").textContent = proj.description;
+
+      const imgs = (proj.images && proj.images.length > 0)
+        ? proj.images
+        : ["https://placehold.co/900x600/0A1D37/E5A93C?text=PRUDHVI+INFRA"];
+      const mainImg = document.getElementById("pd-main-image");
+      mainImg.src = imgs[0];
+      mainImg.onerror = () => { mainImg.src = "https://placehold.co/900x600/0A1D37/E5A93C?text=PRUDHVI+INFRA"; };
+
+      const thumbs = document.getElementById("pd-thumbnails");
+      thumbs.innerHTML = imgs.map((url, i) => `
+        <button
+          type="button"
+          onclick="setDetailsMainImage('${escapeHtml(url)}')"
+          class="w-20 h-16 lg:w-full lg:h-20 rounded-lg overflow-hidden border-2 ${i === 0 ? "border-gold-500" : "border-transparent"} flex-shrink-0 bg-slate-100"
+        >
+          <img src="${escapeHtml(url)}" onerror="this.src='https://placehold.co/300x200/0A1D37/E5A93C?text=View'" alt="Thumbnail ${i + 1}" class="w-full h-full object-cover" />
+        </button>
+      `).join("");
+
+      const amenitiesEl = document.getElementById("pd-amenities");
+      const amenities = proj.amenities || [];
+      amenitiesEl.innerHTML = amenities.length
+        ? amenities.map(a => `<span class="px-3 py-1.5 rounded-lg bg-slate-100 text-navy-900 text-xs font-semibold border border-slate-200">✓ ${escapeHtml(a)}</span>`).join("")
+        : `<span class="text-xs text-slate-500">Standard builder specifications included.</span>`;
+
+      const unitsTbody = document.getElementById("pd-units-tbody");
+      const units = proj.units || [];
+      unitsTbody.innerHTML = units.length
+        ? units.map(u => `
+            <tr>
+              <td class="py-3 px-4 font-bold text-navy-900">${escapeHtml(u.unitNo)}</td>
+              <td class="py-3 px-4 text-slate-700">${escapeHtml(u.rooms || "-")}</td>
+              <td class="py-3 px-4 text-slate-700">${escapeHtml(u.size)}</td>
+              <td class="py-3 px-4 text-slate-700">${escapeHtml(u.floor)}</td>
+              <td class="py-3 px-4 font-bold text-navy-900">${escapeHtml(u.price)}</td>
+              <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${getStatusBadgeClass(u.status)}">${escapeHtml(u.status)}</span></td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="6" class="py-4 px-4 text-center text-slate-500">Contact builder for available units.</td></tr>`;
+
+      document.getElementById("pd-book-visit-btn").onclick = () => {
+        closeProjectDetailsModal();
+        populateProjectDropdown(proj.name);
+        document.getElementById("site-visit").scrollIntoView({ behavior: "smooth" });
+      };
+
+      document.getElementById("pd-enquire-btn").onclick = () => {
+        closeProjectDetailsModal();
+        document.getElementById("ce-subject").value = `Enquiry: ${proj.name}`;
+        document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+      };
+
+      document.getElementById("project-details-modal").classList.remove("hidden");
+    }
+
+    function setDetailsMainImage(url) {
+      const mainImg = document.getElementById("pd-main-image");
+      mainImg.src = url;
+    }
+
+    function closeProjectDetailsModal() {
+      document.getElementById("project-details-modal").classList.add("hidden");
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. CUSTOMER FORMS (BUILD ON LAND, SITE VISIT, SEND US A MESSAGE)
+    // -----------------------------------------------------------------------
+    function openConstructionModal() {
+      document.getElementById("construction-modal").classList.remove("hidden");
+    }
+
+    function closeConstructionModal() {
+      document.getElementById("construction-modal").classList.add("hidden");
+    }
+
+    document.getElementById("construction-request-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entry = {
+        id: "cr_" + Date.now(),
+        name: document.getElementById("cr-name").value.trim(),
+        phone: document.getElementById("cr-phone").value.trim(),
+        email: document.getElementById("cr-email").value.trim(),
+        location: document.getElementById("cr-location").value.trim(),
+        landSize: document.getElementById("cr-size").value.trim(),
+        constructionType: document.getElementById("cr-type").value,
+        requirements: document.getElementById("cr-requirements").value.trim(),
+        status: "New",
+        createdAt: Date.now()
+      };
+      state.construction.unshift(entry);
+      saveData();
+      e.target.reset();
+      closeConstructionModal();
+      showToast("Construction consultation request submitted to Prudhvi Infra!");
+    });
+
+    document.getElementById("site-visit-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const booking = {
+        id: "sv_" + Date.now(),
+        name: document.getElementById("sv-name").value.trim(),
+        phone: document.getElementById("sv-phone").value.trim(),
+        email: document.getElementById("sv-email").value.trim(),
+        project: document.getElementById("sv-project").value,
+        date: document.getElementById("sv-date").value,
+        time: document.getElementById("sv-time").value,
+        visitors: document.getElementById("sv-visitors").value,
+        message: document.getElementById("sv-message").value.trim(),
+        status: "New",
+        createdAt: Date.now()
+      };
+      state.siteVisits.unshift(booking);
+      saveData();
+
+      document.getElementById("site-visit-form").classList.add("hidden");
+      const conf = document.getElementById("sv-confirmation");
+      conf.classList.remove("hidden");
+      document.getElementById("sv-confirmation-details").textContent =
+        `Thank you, ${booking.name}. Your free site visit for "${booking.project}" is scheduled for ${booking.date} (${booking.time}) for ${booking.visitors} visitor(s).`;
+      showToast("Free site visit booked successfully!");
+    });
+
+    function resetSiteVisitForm() {
+      document.getElementById("site-visit-form").reset();
+      document.getElementById("site-visit-form").classList.remove("hidden");
+      document.getElementById("sv-confirmation").classList.add("hidden");
+      populateProjectDropdown();
+    }
+
+    document.getElementById("contact-enquiry-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const msg = {
+        id: "msg_" + Date.now(),
+        name: document.getElementById("ce-name").value.trim(),
+        phone: document.getElementById("ce-phone").value.trim(),
+        email: document.getElementById("ce-email").value.trim(),
+        subject: document.getElementById("ce-subject").value.trim() || "General Enquiry",
+        message: document.getElementById("ce-message").value.trim(),
+        createdAt: Date.now()
+      };
+      state.messages.unshift(msg);
+      saveData();
+      e.target.reset();
+      showToast("Your message has been sent to Prudhvi Infra!");
+    });
+
+    // -----------------------------------------------------------------------
+    // 7. BUILDER WORKSPACE: TABS, PROJECT UPLOAD/EDIT, CUSTOMER RECORDS
+    // -----------------------------------------------------------------------
+    function switchBuilderTab(tabName) {
+      document.querySelectorAll(".btab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(`btab-${tabName}`).classList.remove("hidden");
+
+      document.querySelectorAll(".btab-btn").forEach(btn => {
+        btn.className = "btab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-navy-900 border border-slate-200 hover:bg-slate-50 transition";
+      });
+      const activeBtn = document.getElementById(`btab-btn-${tabName}`);
+      if (activeBtn) {
+        activeBtn.className = "btab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white transition";
+      }
+
+      renderBuilderWorkspace();
+    }
+
+    function renderBuilderWorkspace() {
+      const totalProjects = state.projects.length;
+      const availableUnits = state.projects.reduce((acc, p) => acc + (p.units || []).filter(u => u.status === "Available").length, 0);
+      const soldUnits = state.projects.reduce((acc, p) => acc + (p.units || []).filter(u => u.status === "Sold").length, 0);
+
+      document.getElementById("metric-total-projects").textContent = totalProjects;
+      document.getElementById("metric-available-props").textContent = availableUnits;
+      document.getElementById("metric-sold-props").textContent = soldUnits;
+      document.getElementById("metric-site-visits").textContent = state.siteVisits.length;
+      document.getElementById("metric-construction-reqs").textContent = state.construction.length;
+      document.getElementById("metric-customer-msgs").textContent = state.messages.length;
+
+      renderBuilderProjectsList();
+      renderBuilderCustomerMessages();
+      renderBuilderSiteVisits();
+      renderBuilderConstructionRequests();
+    }
+
+    function startNewProjectInBuilder() {
+      resetBuilderProjectForm();
+      switchBuilderTab("upload-project");
+    }
+
+    function resetBuilderProjectForm() {
+      document.getElementById("builder-project-form").reset();
+      document.getElementById("edit-project-id").value = "";
+      document.getElementById("builder-project-form-title").textContent = "Upload New Project";
+      state.formImages = [];
+      renderFormImagesPreview();
+      document.getElementById("bp-units-container").innerHTML = "";
+      addUnitRow({ unitNo: "Flat 101", rooms: "2 BHK", size: "1,200 Sq. Ft.", floor: "1st Floor", price: "₹85 Lakhs", status: "Available" });
+    }
+
+    function handleImageFileUpload(event) {
+      const files = Array.from(event.target.files || []);
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          state.formImages.push(ev.target.result);
+          renderFormImagesPreview();
+        };
+        reader.readAsDataURL(file);
+      });
+      event.target.value = "";
+    }
+
+    function addImageUrl() {
+      const input = document.getElementById("bp-image-url-input");
+      const url = input.value.trim();
+      if (!url) return;
+      state.formImages.push(url);
+      input.value = "";
+      renderFormImagesPreview();
+    }
+
+    function removeFormImage(index) {
+      state.formImages.splice(index, 1);
+      renderFormImagesPreview();
+    }
+
+    function renderFormImagesPreview() {
+      const box = document.getElementById("bp-images-preview");
+      if (state.formImages.length === 0) {
+        box.innerHTML = `<p class="col-span-full text-xs text-slate-400">No images added yet (a default architectural image will be used if left empty).</p>`;
+        return;
+      }
+      box.innerHTML = state.formImages.map((src, idx) => `
+        <div class="relative h-24 rounded-lg overflow-hidden border border-slate-300 bg-white group">
+          <img src="${escapeHtml(src)}" onerror="this.src='https://placehold.co/300x200/0A1D37/E5A93C?text=Image'" alt="Preview ${idx + 1}" class="w-full h-full object-cover" />
+          <button
+            type="button"
+            onclick="removeFormImage(${idx})"
+            class="absolute top-1 right-1 w-6 h-6 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center shadow"
+            title="Remove Image"
+          >&times;</button>
+        </div>
+      `).join("");
+    }
+
+    function addUnitRow(unit = { unitNo: "", rooms: "", size: "", floor: "", price: "", status: "Available" }) {
+      const container = document.getElementById("bp-units-container");
+      const row = document.createElement("div");
+      row.className = "unit-row grid grid-cols-2 sm:grid-cols-6 gap-2.5 p-3 rounded-xl bg-white border border-slate-200 items-center";
+      row.innerHTML = `
+        <input type="text" placeholder="Unit / Plot No." value="${escapeHtml(unit.unitNo)}" class="u-no px-3 py-2 rounded-lg border border-slate-300 text-xs outline-none" required />
+        <input type="text" placeholder="BHK / Plot Type" value="${escapeHtml(unit.rooms)}" class="u-rooms px-3 py-2 rounded-lg border border-slate-300 text-xs outline-none" />
+        <input type="text" placeholder="Size (sq.ft/yd)" value="${escapeHtml(unit.size)}" class="u-size px-3 py-2 rounded-lg border border-slate-300 text-xs outline-none" required />
+        <input type="text" placeholder="Floor" value="${escapeHtml(unit.floor)}" class="u-floor px-3 py-2 rounded-lg border border-slate-300 text-xs outline-none" />
+        <input type="text" placeholder="Price" value="${escapeHtml(unit.price)}" class="u-price px-3 py-2 rounded-lg border border-slate-300 text-xs outline-none" required />
+        <div class="flex items-center gap-1.5">
+          <select class="u-status flex-1 px-2 py-2 rounded-lg border border-slate-300 text-xs bg-white outline-none">
+            <option value="Available" ${unit.status === "Available" ? "selected" : ""}>Available</option>
+            <option value="Reserved" ${unit.status === "Reserved" ? "selected" : ""}>Reserved</option>
+            <option value="Sold" ${unit.status === "Sold" ? "selected" : ""}>Sold</option>
+          </select>
+          <button type="button" onclick="this.closest('.unit-row').remove()" class="px-2.5 py-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 text-xs font-bold" title="Remove Unit">&times;</button>
+        </div>
+      `;
+      container.appendChild(row);
+    }
+
+    document.getElementById("builder-project-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("edit-project-id").value;
+      const existing = editId ? state.projects.find(p => p.id === editId) : null;
+
+      const units = Array.from(document.querySelectorAll("#bp-units-container .unit-row")).map((row) => ({
+        unitNo: row.querySelector(".u-no").value.trim(),
+        rooms: row.querySelector(".u-rooms").value.trim(),
+        size: row.querySelector(".u-size").value.trim(),
+        floor: row.querySelector(".u-floor").value.trim(),
+        price: row.querySelector(".u-price").value.trim(),
+        status: row.querySelector(".u-status").value
+      })).filter(u => u.unitNo && u.size && u.price);
+
+      const amenitiesRaw = document.getElementById("bp-amenities").value;
+      const amenities = amenitiesRaw.split(",").map(s => s.trim()).filter(Boolean);
+
+      const imagesToSave = state.formImages.length > 0
+        ? [...state.formImages]
+        : ["https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1400&q=80"];
+
+      // New projects get a fresh timestamp so they show first in the customer Projects list
+      const projectData = {
+        id: existing ? existing.id : "proj_" + Date.now(),
+        name: document.getElementById("bp-name").value.trim(),
+        location: document.getElementById("bp-location").value.trim(),
+        landArea: document.getElementById("bp-land-area").value.trim(),
+        floors: document.getElementById("bp-floors").value.trim(),
+        price: document.getElementById("bp-price").value.trim(),
+        status: document.getElementById("bp-status").value,
+        description: document.getElementById("bp-description").value.trim(),
+        amenities,
+        images: imagesToSave,
+        units,
+        createdAt: existing ? existing.createdAt : Date.now()
+      };
+
+      if (existing) {
+        state.projects = state.projects.map(p => p.id === existing.id ? projectData : p);
+        showToast("Project updated and published!");
+      } else {
+        state.projects.unshift(projectData);
+        showToast("New project published and shown first on Projects page!");
+      }
+
+      saveData();
+      renderPublicProjects();
+      populateProjectDropdown();
+      resetBuilderProjectForm();
+      switchBuilderTab("manage-projects");
+    });
+
+    function editBuilderProject(projectId) {
+      const proj = state.projects.find(p => p.id === projectId);
+      if (!proj) return;
+
+      document.getElementById("edit-project-id").value = proj.id;
+      document.getElementById("builder-project-form-title").textContent = `Edit Project: ${proj.name}`;
+      document.getElementById("bp-name").value = proj.name;
+      document.getElementById("bp-location").value = proj.location;
+      document.getElementById("bp-land-area").value = proj.landArea;
+      document.getElementById("bp-floors").value = proj.floors;
+      document.getElementById("bp-price").value = proj.price || "";
+      document.getElementById("bp-status").value = proj.status;
+      document.getElementById("bp-description").value = proj.description;
+      document.getElementById("bp-amenities").value = (proj.amenities || []).join(", ");
+
+      state.formImages = [...(proj.images || [])];
+      renderFormImagesPreview();
+
+      const unitsContainer = document.getElementById("bp-units-container");
+      unitsContainer.innerHTML = "";
+      (proj.units || []).forEach(u => addUnitRow(u));
+      if ((proj.units || []).length === 0) addUnitRow();
+
+      switchBuilderTab("upload-project");
+    }
+
+    function deleteBuilderProject(projectId) {
+      state.projects = state.projects.filter(p => p.id !== projectId);
+      saveData();
+      renderPublicProjects();
+      populateProjectDropdown();
+      renderBuilderWorkspace();
+      showToast("Project removed");
+    }
+
+    function renderBuilderProjectsList() {
+      const container = document.getElementById("builder-projects-list");
+      const sorted = getSortedProjects();
+      if (sorted.length === 0) {
+        container.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-500 text-sm">No projects uploaded yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = sorted.map(p => {
+        const img = (p.images && p.images[0]) || "https://placehold.co/600x400/0A1D37/E5A93C?text=PRUDHVI+INFRA";
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col sm:flex-row">
+            <img src="${escapeHtml(img)}" onerror="this.src='https://placehold.co/600x400/0A1D37/E5A93C?text=PRUDHVI+INFRA'" alt="${escapeHtml(p.name)}" class="w-full sm:w-44 h-44 sm:h-auto object-cover bg-slate-100" />
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${getStatusBadgeClass(p.status)}">${escapeHtml(p.status)}</span>
+                  <span class="text-xs font-bold text-navy-900">${escapeHtml(p.price || "")}</span>
+                </div>
+                <h3 class="font-display text-lg font-bold text-navy-900 mt-2">${escapeHtml(p.name)}</h3>
+                <p class="text-xs text-slate-500">${escapeHtml(p.location)} • ${escapeHtml(p.landArea)}</p>
+                <p class="text-xs text-slate-600 mt-2">${(p.units || []).length} unit(s) configured</p>
+              </div>
+              <div class="flex gap-2 mt-4 pt-3 border-t border-slate-100">
+                <button type="button" onclick="editBuilderProject('${escapeHtml(p.id)}')" class="px-3.5 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold">Edit</button>
+                <button type="button" onclick="deleteBuilderProject('${escapeHtml(p.id)}')" class="px-3.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold">Delete</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderBuilderCustomerMessages() {
+      const container = document.getElementById("builder-contacts-list");
+      if (state.messages.length === 0) {
+        container.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-500 text-sm">No customer messages received yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.messages.map(m => `
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-navy-900 text-base">${escapeHtml(m.name)}</h3>
+              <p class="text-xs font-semibold text-gold-600">${escapeHtml(m.subject)}</p>
+            </div>
+            <span class="text-[11px] text-slate-400">${new Date(m.createdAt).toLocaleString()}</span>
+          </div>
+          <div class="text-xs text-slate-700 space-y-1 bg-slate-50 p-3 rounded-xl border border-slate-100">
+            <div><strong>Phone:</strong> <a href="tel:${escapeHtml(m.phone)}" class="text-navy-900 underline">${escapeHtml(m.phone)}</a></div>
+            <div><strong>Email:</strong> <a href="mailto:${escapeHtml(m.email)}" class="text-navy-900 underline">${escapeHtml(m.email)}</a></div>
+          </div>
+          <p class="text-sm text-slate-700 whitespace-pre-line">${escapeHtml(m.message)}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderBuilderSiteVisits() {
+      const tbody = document.getElementById("builder-site-visits-tbody");
+      if (state.siteVisits.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 px-4 text-center text-slate-500">No free site visit bookings yet.</td></tr>`;
+        return;
+      }
+
+      const statuses = ["New", "Confirmed", "Completed", "Cancelled"];
+      tbody.innerHTML = state.siteVisits.map(v => `
+        <tr>
+          <td class="py-3.5 px-4">
+            <div class="font-bold text-navy-900">${escapeHtml(v.name)}</div>
+            <div class="text-xs text-slate-600">${escapeHtml(v.phone)} • ${escapeHtml(v.email)}</div>
+          </td>
+          <td class="py-3.5 px-4 font-semibold text-navy-900">${escapeHtml(v.project)}</td>
+          <td class="py-3.5 px-4 text-xs text-slate-700">
+            <div><strong>Date:</strong> ${escapeHtml(v.date)}</div>
+            <div><strong>Time:</strong> ${escapeHtml(v.time)}</div>
+          </td>
+          <td class="py-3.5 px-4 text-xs text-slate-700">
+            <div><strong>Visitors:</strong> ${escapeHtml(v.visitors)}</div>
+            ${v.message ? `<div class="text-slate-500 mt-0.5">${escapeHtml(v.message)}</div>` : ""}
+          </td>
+          <td class="py-3.5 px-4">
+            <select onchange="updateSiteVisitStatus('${escapeHtml(v.id)}', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white outline-none">
+              ${statuses.map(st => `<option value="${st}" ${v.status === st ? "selected" : ""}>${st}</option>`).join("")}
+            </select>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function updateSiteVisitStatus(id, newStatus) {
+      state.siteVisits = state.siteVisits.map(v => v.id === id ? { ...v, status: newStatus } : v);
+      saveData();
+      showToast(`Site visit marked as ${newStatus}`);
+    }
+
+    function renderBuilderConstructionRequests() {
+      const container = document.getElementById("builder-construction-list");
+      if (state.construction.length === 0) {
+        container.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-500 text-sm">No "Build on Your Land" requests submitted yet.</div>`;
+        return;
+      }
+
+      const statuses = ["New", "In Review", "Site Inspected", "Proposal Sent"];
+      container.innerHTML = state.construction.map(c => `
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-navy-900 text-base">${escapeHtml(c.name)}</h3>
+              <p class="text-xs font-semibold text-gold-600">${escapeHtml(c.constructionType)}</p>
+            </div>
+            <select onchange="updateConstructionStatus('${escapeHtml(c.id)}', this.value)" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-bold bg-white outline-none">
+              ${statuses.map(st => `<option value="${st}" ${c.status === st ? "selected" : ""}>${st}</option>`).join("")}
+            </select>
+          </div>
+          <div class="text-xs text-slate-700 grid grid-cols-2 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-100">
+            <div><strong>Phone:</strong> ${escapeHtml(c.phone)}</div>
+            <div><strong>Email:</strong> ${escapeHtml(c.email)}</div>
+            <div><strong>Land Location:</strong> ${escapeHtml(c.location)}</div>
+            <div><strong>Land Size:</strong> ${escapeHtml(c.landSize)}</div>
+          </div>
+          ${c.requirements ? `<p class="text-sm text-slate-700">${escapeHtml(c.requirements)}</p>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function updateConstructionStatus(id, newStatus) {
+      state.construction = state.construction.map(c => c.id === id ? { ...c, status: newStatus } : c);
+      saveData();
+      showToast(`Construction request status updated to ${newStatus}`);
+    }
+
+    document.getElementById("company-settings-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.settings = {
+        phone: document.getElementById("set-phone").value.trim(),
+        email: document.getElementById("set-email").value.trim(),
+        address: document.getElementById("set-address").value.trim()
+      };
+      saveData();
+      applyContactSettingsToUI();
+      showToast("Company contact information updated!");
+    });
+
+    // -----------------------------------------------------------------------
+    // 8. INITIALIZATION
+    // -----------------------------------------------------------------------
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    });
+
+    function closeMobileMenu() {
+      document.getElementById("mobile-menu").classList.add("hidden");
+    }
+
+    document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+      link.addEventListener("click", closeMobileMenu);
+    });
+
+    window.addEventListener("hashchange", applyRouteView);
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+      const todayStr = new Date().toISOString().split("T")[0];
+      document.getElementById("sv-date").min = todayStr;
+
+      loadData();
+      resetBuilderProjectForm();
+      applyRouteView();
+    });
+  </script>
+</body>
+</html>
