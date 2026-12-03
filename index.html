@@ -1065,7 +1065,7 @@ create policy "Allow public uploads project-images" on storage.objects
     // Optional: paste your Supabase URL & anon key below so every visitor shares cloud data automatically
     const SUPABASE_CONFIG = {
       url: "https://tbnetjkiltdemfbglxmq.supabase.co",
-      anonKey: "sb_publishable_uebIQCXEJqtHf_F6lY43dg_eLvzmVqp",
+      anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRibmV0amtpbHRkZW1mYmdseG1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyODk1OTQsImV4cCI6MjExMTg2NTU5NH0.ZMQ_CfImD99OyoamP4tYcIo09szk1j8g1dnKX5fguts",
       bucket: "project-images"
     };
 
@@ -1217,8 +1217,12 @@ create policy "Allow public uploads project-images" on storage.objects
           .from("prudhvi_store")
           .select("key, data");
         if (error || !Array.isArray(data)) {
-          const reason = error && error.message ? ` (${error.message})` : "";
-          if (showFeedback) showToast(`Could not read from Supabase${reason}. Check prudhvi_store table & RLS policy.`, "error");
+          const rawMsg = (error && error.message) ? error.message : "";
+          const keyHint = /invalid api key/i.test(rawMsg)
+            ? " Use the legacy 'anon' JWT key (starts with eyJ...) from Supabase Project Settings -> API Keys."
+            : "";
+          const reason = rawMsg ? ` (${rawMsg})` : "";
+          if (showFeedback) showToast(`Could not read from Supabase${reason}.${keyHint} Check prudhvi_store table & RLS policy.`, "error");
           return false;
         }
 
