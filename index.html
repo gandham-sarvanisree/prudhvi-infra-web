@@ -1206,6 +1206,7 @@ create policy "Allow public uploads project-images" on storage.objects
       }
     }
 
+    // Restating syncFromSupabase to surface exact database error messages
     async function syncFromSupabase(showFeedback = false) {
       if (!state.supabaseClient) {
         if (showFeedback) showToast("Running in Local Mode (Supabase not connected in this browser).", "error");
@@ -1216,7 +1217,8 @@ create policy "Allow public uploads project-images" on storage.objects
           .from("prudhvi_store")
           .select("key, data");
         if (error || !Array.isArray(data)) {
-          if (showFeedback) showToast("Could not read from Supabase. Check table permissions.", "error");
+          const reason = error && error.message ? ` (${error.message})` : "";
+          if (showFeedback) showToast(`Could not read from Supabase${reason}. Check prudhvi_store table & RLS policy.`, "error");
           return false;
         }
 
@@ -1276,8 +1278,9 @@ create policy "Allow public uploads project-images" on storage.objects
         }
         if (showFeedback) showToast("Synced latest messages & data from Supabase!");
         return true;
-      } catch (_err) {
-        if (showFeedback) showToast("Error syncing with Supabase.", "error");
+      } catch (err) {
+        const reason = err && err.message ? ` (${err.message})` : "";
+        if (showFeedback) showToast(`Error syncing with Supabase${reason}.`, "error");
         return false;
       }
     }
