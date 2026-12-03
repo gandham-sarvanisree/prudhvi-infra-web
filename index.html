@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PRUDHVI INFRA | Building Your Vision, Creating Your Future</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
@@ -969,7 +970,7 @@
         </div>
 
         <!-- BUILDER TAB 6: OFFICE CONTACT INFO -->
-        <div id="btab-settings" class="btab-panel hidden">
+        <div id="btab-settings" class="btab-panel hidden space-y-6">
           <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm max-w-2xl">
             <h2 class="font-display text-2xl font-bold text-navy-900 mb-2">Company Contact Details</h2>
             <p class="text-xs text-slate-500 mb-6">Update phone, email, and office address shown on the public website.</p>
@@ -991,6 +992,58 @@
               </button>
             </form>
           </div>
+
+          <!-- Supabase Cloud Storage Configuration Card -->
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm max-w-2xl">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h2 class="font-display text-2xl font-bold text-navy-900">Supabase Cloud Storage</h2>
+              <span id="supabase-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">Local Mode</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-4 leading-relaxed">
+              Connect Supabase so project photos upload to a Storage bucket and all projects &amp; enquiries sync to PostgreSQL without browser storage limits.
+            </p>
+            <details class="mb-5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+              <summary class="font-bold text-navy-900 cursor-pointer">One-Time Supabase SQL Setup (Click to view)</summary>
+              <pre class="mt-2 p-3 rounded-lg bg-navy-950 text-slate-100 overflow-x-auto text-[11px] leading-relaxed">create table if not exists prudhvi_store (
+  key text primary key,
+  data jsonb not null,
+  updated_at timestamptz default now()
+);
+alter table prudhvi_store enable row level security;
+create policy "Allow public access prudhvi_store" on prudhvi_store
+  for all using (true) with check (true);
+
+insert into storage.buckets (id, name, public)
+values ('project-images', 'project-images', true)
+on conflict (id) do nothing;
+
+create policy "Allow public uploads project-images" on storage.objects
+  for all using (bucket_id = 'project-images') with check (bucket_id = 'project-images');</pre>
+            </details>
+
+            <form id="supabase-config-form" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Supabase Project URL</label>
+                <input type="url" id="sb-url" placeholder="https://xxxxxxxxxxxx.supabase.co" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Supabase Anon (Public) Key</label>
+                <input type="password" id="sb-anon-key" placeholder="eyJhbGciOi..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Storage Bucket Name</label>
+                <input type="text" id="sb-bucket" value="project-images" placeholder="project-images" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none" />
+              </div>
+              <div class="flex flex-wrap gap-3 pt-1">
+                <button type="submit" class="px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm">
+                  Save &amp; Sync with Supabase
+                </button>
+                <button type="button" onclick="clearSupabaseConfig()" class="px-4 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50">
+                  Disconnect (Use Local Storage)
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
       </main>
     </div>
@@ -1001,10 +1054,17 @@
   <!-- ===================================================================== -->
   <script>
     // -----------------------------------------------------------------------
-    // 1. CREDENTIALS & STORAGE KEYS
+    // 1. CREDENTIALS, SUPABASE & STORAGE KEYS
     // -----------------------------------------------------------------------
     const BUILDER_USER_ID = "prudhviinfrasales@gmail.com";
     const BUILDER_PASSWORD = "prudhvi@2026";
+
+    // Optional: paste your Supabase URL & anon key below so every visitor shares cloud data automatically
+    const SUPABASE_CONFIG = {
+      url: "",
+      anonKey: "",
+      bucket: "project-images"
+    };
 
     const KEYS = {
       projects: "prudhvi_infra_projects_v1",
@@ -1012,6 +1072,7 @@
       construction: "prudhvi_infra_construction_v1",
       messages: "prudhvi_infra_messages_v1",
       settings: "prudhvi_infra_settings_v1",
+      supabase: "prudhvi_infra_supabase_cfg_v1",
       session: "prudhvi_infra_builder_auth_v1"
     };
 
@@ -1051,11 +1112,123 @@
       construction: [],
       messages: [],
       settings: { ...DEFAULT_SETTINGS },
+      supabaseCfg: { ...SUPABASE_CONFIG },
+      supabaseClient: null,
       activeFilter: "ALL",
       activeRoute: "public",
       isBuilderLoggedIn: false,
       formImages: []
     };
+
+    function getActiveSupabaseConfig() {
+      const saved = JSON.parse(localStorage.getItem(KEYS.supabase) || "null");
+      const url = ((saved && saved.url) || SUPABASE_CONFIG.url || "").trim();
+      const anonKey = ((saved && saved.anonKey) || SUPABASE_CONFIG.anonKey || "").trim();
+      const bucket = ((saved && saved.bucket) || SUPABASE_CONFIG.bucket || "project-images").trim() || "project-images";
+      return { url, anonKey, bucket };
+    }
+
+    function initSupabaseClient() {
+      state.supabaseCfg = getActiveSupabaseConfig();
+      const badge = document.getElementById("supabase-status-badge");
+      if (state.supabaseCfg.url && state.supabaseCfg.anonKey && window.supabase && typeof window.supabase.createClient === "function") {
+        try {
+          state.supabaseClient = window.supabase.createClient(state.supabaseCfg.url, state.supabaseCfg.anonKey);
+          if (badge) {
+            badge.textContent = "Supabase Connected";
+            badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+          }
+          return true;
+        } catch (_err) {
+          state.supabaseClient = null;
+        }
+      }
+      state.supabaseClient = null;
+      if (badge) {
+        badge.textContent = "Local Mode";
+        badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700";
+      }
+      return false;
+    }
+
+    async function pushKeyToSupabase(key, value) {
+      if (!state.supabaseClient) return;
+      try {
+        await state.supabaseClient
+          .from("prudhvi_store")
+          .upsert({ key, data: value, updated_at: new Date().toISOString() }, { onConflict: "key" });
+      } catch (_err) {
+        // Keep localStorage intact if network/Supabase table isn't ready yet
+      }
+    }
+
+    async function syncFromSupabase() {
+      if (!state.supabaseClient) return;
+      try {
+        const { data, error } = await state.supabaseClient
+          .from("prudhvi_store")
+          .select("key, data");
+        if (error || !Array.isArray(data) || data.length === 0) return;
+
+        const map = {};
+        data.forEach((row) => { map[row.key] = row.data; });
+
+        if (Array.isArray(map[KEYS.projects]) && map[KEYS.projects].length > 0) {
+          state.projects = map[KEYS.projects];
+          localStorage.setItem(KEYS.projects, JSON.stringify(state.projects));
+        }
+        if (Array.isArray(map[KEYS.siteVisits])) {
+          state.siteVisits = map[KEYS.siteVisits];
+          localStorage.setItem(KEYS.siteVisits, JSON.stringify(state.siteVisits));
+        }
+        if (Array.isArray(map[KEYS.construction])) {
+          state.construction = map[KEYS.construction];
+          localStorage.setItem(KEYS.construction, JSON.stringify(state.construction));
+        }
+        if (Array.isArray(map[KEYS.messages])) {
+          state.messages = map[KEYS.messages];
+          localStorage.setItem(KEYS.messages, JSON.stringify(state.messages));
+        }
+        if (map[KEYS.settings] && typeof map[KEYS.settings] === "object") {
+          state.settings = { ...DEFAULT_SETTINGS, ...map[KEYS.settings] };
+          localStorage.setItem(KEYS.settings, JSON.stringify(state.settings));
+        }
+
+        applyContactSettingsToUI();
+        renderPublicProjects();
+        populateProjectDropdown();
+        if (state.isBuilderLoggedIn) {
+          renderBuilderWorkspace();
+        }
+      } catch (_err) {
+        // Fallback smoothly to local data
+      }
+    }
+
+    async function uploadPhotoToSupabaseStorage(file, compressedDataUrl) {
+      if (!state.supabaseClient) return compressedDataUrl;
+      try {
+        const bucket = state.supabaseCfg.bucket || "project-images";
+        const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+        const filePath = `projects/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+        const res = await fetch(compressedDataUrl);
+        const blob = await res.blob();
+
+        const { error } = await state.supabaseClient.storage
+          .from(bucket)
+          .upload(filePath, blob, { contentType: blob.type || "image/jpeg", upsert: false });
+
+        if (error) return compressedDataUrl;
+
+        const { data: pub } = state.supabaseClient.storage
+          .from(bucket)
+          .getPublicUrl(filePath);
+
+        return (pub && pub.publicUrl) ? pub.publicUrl : compressedDataUrl;
+      } catch (_err) {
+        return compressedDataUrl;
+      }
+    }
 
     function verifyBuilderCredentials(rawUserId, rawPassword) {
       const normalizedUser = String(rawUserId || "").trim().toLowerCase();
@@ -1104,9 +1277,46 @@
         localStorage.setItem(KEYS.construction, JSON.stringify(state.construction));
         localStorage.setItem(KEYS.messages, JSON.stringify(state.messages));
         localStorage.setItem(KEYS.settings, JSON.stringify(state.settings));
+
+        if (state.supabaseClient) {
+          pushKeyToSupabase(KEYS.projects, state.projects);
+          pushKeyToSupabase(KEYS.siteVisits, state.siteVisits);
+          pushKeyToSupabase(KEYS.construction, state.construction);
+          pushKeyToSupabase(KEYS.messages, state.messages);
+          pushKeyToSupabase(KEYS.settings, state.settings);
+        }
+        return true;
       } catch (e) {
-        showToast("Storage limit reached. Try using smaller or fewer uploaded photos.", "error");
+        showToast("Browser storage is full! Remove large uploaded photos or delete an old project to free space.", "error");
+        return false;
       }
+    }
+
+    // Compress uploaded images so base64 strings stay compact inside localStorage
+    function compressImageFile(file, maxWidth = 960, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Could not read image file"));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => resolve(ev.target.result);
+          img.onload = () => {
+            try {
+              const scale = Math.min(1, maxWidth / img.width);
+              const canvas = document.createElement("canvas");
+              canvas.width = Math.max(1, Math.round(img.width * scale));
+              canvas.height = Math.max(1, Math.round(img.height * scale));
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL("image/jpeg", quality));
+            } catch (_err) {
+              resolve(ev.target.result);
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
     // Newest projects always appear at the starting / top of the list
@@ -1231,6 +1441,10 @@
       document.getElementById("set-phone").value = phone;
       document.getElementById("set-email").value = email;
       document.getElementById("set-address").value = address;
+
+      document.getElementById("sb-url").value = state.supabaseCfg.url || "";
+      document.getElementById("sb-anon-key").value = state.supabaseCfg.anonKey || "";
+      document.getElementById("sb-bucket").value = state.supabaseCfg.bucket || "project-images";
     }
 
     function getStatusBadgeClass(status) {
@@ -1550,15 +1764,26 @@
 
     function handleImageFileUpload(event) {
       const files = Array.from(event.target.files || []);
-      files.forEach((file) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          state.formImages.push(ev.target.result);
+      Promise.all(
+        files.map(async (file) => {
+          const compressed = await compressImageFile(file);
+          return uploadPhotoToSupabaseStorage(file, compressed);
+        })
+      )
+        .then((processedImages) => {
+          state.formImages.push(...processedImages);
           renderFormImagesPreview();
-        };
-        reader.readAsDataURL(file);
-      });
-      event.target.value = "";
+          if (processedImages.length > 0) {
+            const modeLabel = state.supabaseClient ? "uploaded to Supabase Storage" : "optimized for storage";
+            showToast(`${processedImages.length} photo(s) ${modeLabel}`);
+          }
+        })
+        .catch(() => {
+          showToast("Could not process one or more selected images.", "error");
+        })
+        .finally(() => {
+          event.target.value = "";
+        });
     }
 
     function addImageUrl() {
@@ -1655,13 +1880,20 @@
 
       if (existing) {
         state.projects = state.projects.map(p => p.id === existing.id ? projectData : p);
+        if (!saveData()) {
+          state.projects = state.projects.map(p => p.id === existing.id ? existing : p);
+          return;
+        }
         showToast("Project updated and published!");
       } else {
         state.projects.unshift(projectData);
+        if (!saveData()) {
+          state.projects.shift();
+          return;
+        }
         showToast("New project published and shown first on Projects page!");
       }
 
-      saveData();
       renderPublicProjects();
       populateProjectDropdown();
       resetBuilderProjectForm();
@@ -1847,6 +2079,33 @@
       showToast("Company contact information updated!");
     });
 
+    document.getElementById("supabase-config-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const cfg = {
+        url: document.getElementById("sb-url").value.trim(),
+        anonKey: document.getElementById("sb-anon-key").value.trim(),
+        bucket: document.getElementById("sb-bucket").value.trim() || "project-images"
+      };
+      localStorage.setItem(KEYS.supabase, JSON.stringify(cfg));
+      const connected = initSupabaseClient();
+      if (!connected) {
+        showToast("Please enter a valid Supabase Project URL and Anon Key.", "error");
+        return;
+      }
+      await syncFromSupabase();
+      saveData();
+      showToast("Supabase connected and synced!");
+    });
+
+    function clearSupabaseConfig() {
+      localStorage.removeItem(KEYS.supabase);
+      SUPABASE_CONFIG.url = "";
+      SUPABASE_CONFIG.anonKey = "";
+      initSupabaseClient();
+      applyContactSettingsToUI();
+      showToast("Switched back to browser Local Storage");
+    }
+
     // -----------------------------------------------------------------------
     // 8. INITIALIZATION
     // -----------------------------------------------------------------------
@@ -1864,14 +2123,16 @@
 
     window.addEventListener("hashchange", applyRouteView);
 
-    document.addEventListener("DOMContentLoaded", () => {
+    document.addEventListener("DOMContentLoaded", async () => {
       document.getElementById("current-year").textContent = new Date().getFullYear();
       const todayStr = new Date().toISOString().split("T")[0];
       document.getElementById("sv-date").min = todayStr;
 
       loadData();
+      initSupabaseClient();
       resetBuilderProjectForm();
       applyRouteView();
+      await syncFromSupabase();
     });
   </script>
 </body>
