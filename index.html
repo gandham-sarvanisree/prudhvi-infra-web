@@ -935,11 +935,14 @@
 
         <!-- BUILDER TAB 3: CUSTOMER MESSAGES (WHO CONTACTED PRUDHVI INFRA) -->
         <div id="btab-customer-contacts" class="btab-panel hidden space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 class="font-display text-2xl font-bold text-navy-900">Customer Messages ("Send Us a Message")</h2>
               <p class="text-xs text-slate-500">Everyone who contacted Prudhvi Infra through the contact form is listed here with their details.</p>
             </div>
+            <button type="button" onclick="refreshBuilderDataFromCloud()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold w-fit">
+              ↻ Refresh Messages
+            </button>
           </div>
           <div id="builder-contacts-list" class="grid md:grid-cols-2 gap-5"></div>
         </div>
@@ -1061,8 +1064,8 @@ create policy "Allow public uploads project-images" on storage.objects
 
     // Optional: paste your Supabase URL & anon key below so every visitor shares cloud data automatically
     const SUPABASE_CONFIG = {
-      url: "",
-      anonKey: "",
+      url: "https://tbnetjkiltdemfbglxmq.supabase.co",
+      anonKey: "sb_publishable_uebIQCXEJqtHf_F6lY43dg_eLvzmVqp",
       bucket: "project-images"
     };
 
@@ -1120,8 +1123,44 @@ create policy "Allow public uploads project-images" on storage.objects
       formImages: []
     };
 
+    function parseJsonSafe(raw, fallback) {
+      if (!raw) return fallback;
+      if (Array.isArray(raw) || typeof raw === "object") return raw;
+      try {
+        return JSON.parse(raw);
+      } catch (_err) {
+        return fallback;
+      }
+    }
+
+    function mergeEntriesById(localArr, remoteArr) {
+      const merged = new Map();
+      [...(Array.isArray(remoteArr) ? remoteArr : []), ...(Array.isArray(localArr) ? localArr : [])].forEach((item, idx) => {
+        if (!item || typeof item !== "object") return;
+        const key = item.id || `${item.createdAt || 0}_${idx}`;
+        const prev = merged.get(key);
+        if (!prev || (item.createdAt || 0) >= (prev.createdAt || 0)) {
+          merged.set(key, item);
+        }
+      });
+      return Array.from(merged.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    }
+
+    function mergeProjectsById(localArr, remoteArr) {
+      const merged = new Map();
+      [...(Array.isArray(remoteArr) ? remoteArr : []), ...(Array.isArray(localArr) ? localArr : [])].forEach((proj, idx) => {
+        if (!proj || typeof proj !== "object") return;
+        const key = proj.id || `${proj.createdAt || 0}_${idx}`;
+        const prev = merged.get(key);
+        if (!prev || (proj.createdAt || 0) >= (prev.createdAt || 0)) {
+          merged.set(key, proj);
+        }
+      });
+      return Array.from(merged.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    }
+
     function getActiveSupabaseConfig() {
-      const saved = JSON.parse(localStorage.getItem(KEYS.supabase) || "null");
+      const saved = parseJsonSafe(localStorage.getItem(KEYS.supabase), null);
       const url = ((saved && saved.url) || SUPABASE_CONFIG.url || "").trim();
       const anonKey = ((saved && saved.anonKey) || SUPABASE_CONFIG.anonKey || "").trim();
       const bucket = ((saved && saved.bucket) || SUPABASE_CONFIG.bucket || "project-images").trim() || "project-images";
@@ -1152,43 +1191,78 @@ create policy "Allow public uploads project-images" on storage.objects
     }
 
     async function pushKeyToSupabase(key, value) {
-      if (!state.supabaseClient) return;
+      if (!state.supabaseClient) return false;
       try {
-        await state.supabaseClient
+        const { error } = await state.supabaseClient
           .from("prudhvi_store")
           .upsert({ key, data: value, updated_at: new Date().toISOString() }, { onConflict: "key" });
+        if (error) {
+          console.warn("Supabase write warning:", error.message);
+          return false;
+        }
+        return true;
       } catch (_err) {
-        // Keep localStorage intact if network/Supabase table isn't ready yet
+        return false;
       }
     }
 
-    async function syncFromSupabase() {
-      if (!state.supabaseClient) return;
+    async function syncFromSupabase(showFeedback = false) {
+      if (!state.supabaseClient) {
+        if (showFeedback) showToast("Running in Local Mode (Supabase not connected in this browser).", "error");
+        return false;
+      }
       try {
         const { data, error } = await state.supabaseClient
           .from("prudhvi_store")
           .select("key, data");
-        if (error || !Array.isArray(data) || data.length === 0) return;
+        if (error || !Array.isArray(data)) {
+          if (showFeedback) showToast("Could not read from Supabase. Check table permissions.", "error");
+          return false;
+        }
 
         const map = {};
-        data.forEach((row) => { map[row.key] = row.data; });
+        data.forEach((row) => {
+          map[row.key] = parseJsonSafe(row.data, row.data);
+        });
 
-        if (Array.isArray(map[KEYS.projects]) && map[KEYS.projects].length > 0) {
-          state.projects = map[KEYS.projects];
-          localStorage.setItem(KEYS.projects, JSON.stringify(state.projects));
+        if (Array.isArray(map[KEYS.projects])) {
+          const remoteIsSeedOnly = map[KEYS.projects].length === 1 && map[KEYS.projects][0] && map[KEYS.projects][0].id === "proj_sample_1";
+          const localHasCustomProjects = state.projects.some(p => p.id !== "proj_sample_1");
+          if (map[KEYS.projects].length > 0 && !(remoteIsSeedOnly && localHasCustomProjects)) {
+            state.projects = mergeProjectsById(state.projects, map[KEYS.projects]);
+            localStorage.setItem(KEYS.projects, JSON.stringify(state.projects));
+            await pushKeyToSupabase(KEYS.projects, state.projects);
+          } else if (localHasCustomProjects) {
+            await pushKeyToSupabase(KEYS.projects, state.projects);
+          }
+        } else if (state.projects.some(p => p.id !== "proj_sample_1")) {
+          await pushKeyToSupabase(KEYS.projects, state.projects);
         }
+
         if (Array.isArray(map[KEYS.siteVisits])) {
-          state.siteVisits = map[KEYS.siteVisits];
+          state.siteVisits = mergeEntriesById(state.siteVisits, map[KEYS.siteVisits]);
           localStorage.setItem(KEYS.siteVisits, JSON.stringify(state.siteVisits));
+          await pushKeyToSupabase(KEYS.siteVisits, state.siteVisits);
+        } else if (state.siteVisits.length > 0) {
+          await pushKeyToSupabase(KEYS.siteVisits, state.siteVisits);
         }
+
         if (Array.isArray(map[KEYS.construction])) {
-          state.construction = map[KEYS.construction];
+          state.construction = mergeEntriesById(state.construction, map[KEYS.construction]);
           localStorage.setItem(KEYS.construction, JSON.stringify(state.construction));
+          await pushKeyToSupabase(KEYS.construction, state.construction);
+        } else if (state.construction.length > 0) {
+          await pushKeyToSupabase(KEYS.construction, state.construction);
         }
+
         if (Array.isArray(map[KEYS.messages])) {
-          state.messages = map[KEYS.messages];
+          state.messages = mergeEntriesById(state.messages, map[KEYS.messages]);
           localStorage.setItem(KEYS.messages, JSON.stringify(state.messages));
+          await pushKeyToSupabase(KEYS.messages, state.messages);
+        } else if (state.messages.length > 0) {
+          await pushKeyToSupabase(KEYS.messages, state.messages);
         }
+
         if (map[KEYS.settings] && typeof map[KEYS.settings] === "object") {
           state.settings = { ...DEFAULT_SETTINGS, ...map[KEYS.settings] };
           localStorage.setItem(KEYS.settings, JSON.stringify(state.settings));
@@ -1200,8 +1274,22 @@ create policy "Allow public uploads project-images" on storage.objects
         if (state.isBuilderLoggedIn) {
           renderBuilderWorkspace();
         }
+        if (showFeedback) showToast("Synced latest messages & data from Supabase!");
+        return true;
       } catch (_err) {
-        // Fallback smoothly to local data
+        if (showFeedback) showToast("Error syncing with Supabase.", "error");
+        return false;
+      }
+    }
+
+    async function refreshBuilderDataFromCloud() {
+      if (!state.supabaseClient) {
+        initSupabaseClient();
+      }
+      const ok = await syncFromSupabase(true);
+      if (!ok) {
+        loadData();
+        renderBuilderWorkspace();
       }
     }
 
@@ -1258,19 +1346,19 @@ create policy "Allow public uploads project-images" on storage.objects
     }
 
     function loadData() {
-      const savedProjects = localStorage.getItem(KEYS.projects);
-      state.projects = savedProjects ? JSON.parse(savedProjects) : [...SAMPLE_PROJECTS];
+      const savedProjects = parseJsonSafe(localStorage.getItem(KEYS.projects), null);
+      state.projects = Array.isArray(savedProjects) && savedProjects.length > 0 ? savedProjects : [...SAMPLE_PROJECTS];
       if (!savedProjects) {
         localStorage.setItem(KEYS.projects, JSON.stringify(state.projects));
       }
-      state.siteVisits = JSON.parse(localStorage.getItem(KEYS.siteVisits) || "[]");
-      state.construction = JSON.parse(localStorage.getItem(KEYS.construction) || "[]");
-      state.messages = JSON.parse(localStorage.getItem(KEYS.messages) || "[]");
-      const savedSettings = localStorage.getItem(KEYS.settings);
-      state.settings = savedSettings ? JSON.parse(savedSettings) : { ...DEFAULT_SETTINGS };
+      state.siteVisits = parseJsonSafe(localStorage.getItem(KEYS.siteVisits), []);
+      state.construction = parseJsonSafe(localStorage.getItem(KEYS.construction), []);
+      state.messages = parseJsonSafe(localStorage.getItem(KEYS.messages), []);
+      const savedSettings = parseJsonSafe(localStorage.getItem(KEYS.settings), null);
+      state.settings = savedSettings && typeof savedSettings === "object" ? { ...DEFAULT_SETTINGS, ...savedSettings } : { ...DEFAULT_SETTINGS };
     }
 
-    function saveData() {
+    function saveData(specificKey = null) {
       try {
         localStorage.setItem(KEYS.projects, JSON.stringify(state.projects));
         localStorage.setItem(KEYS.siteVisits, JSON.stringify(state.siteVisits));
@@ -1279,11 +1367,18 @@ create policy "Allow public uploads project-images" on storage.objects
         localStorage.setItem(KEYS.settings, JSON.stringify(state.settings));
 
         if (state.supabaseClient) {
-          pushKeyToSupabase(KEYS.projects, state.projects);
-          pushKeyToSupabase(KEYS.siteVisits, state.siteVisits);
-          pushKeyToSupabase(KEYS.construction, state.construction);
-          pushKeyToSupabase(KEYS.messages, state.messages);
-          pushKeyToSupabase(KEYS.settings, state.settings);
+          const keyMap = {
+            [KEYS.projects]: state.projects,
+            [KEYS.siteVisits]: state.siteVisits,
+            [KEYS.construction]: state.construction,
+            [KEYS.messages]: state.messages,
+            [KEYS.settings]: state.settings
+          };
+          if (specificKey && keyMap[specificKey] !== undefined) {
+            pushKeyToSupabase(specificKey, keyMap[specificKey]);
+          } else {
+            Object.entries(keyMap).forEach(([k, v]) => pushKeyToSupabase(k, v));
+          }
         }
         return true;
       } catch (e) {
@@ -1353,7 +1448,7 @@ create policy "Allow public uploads project-images" on storage.objects
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function applyRouteView() {
+    async function applyRouteView() {
       const wantsBuilder = state.activeRoute === "admin" || window.location.hash.startsWith("#/admin");
       const customerView = document.getElementById("customer-view");
       const builderView = document.getElementById("builder-view");
@@ -1378,6 +1473,7 @@ create policy "Allow public uploads project-images" on storage.objects
         loginScreen.classList.add("hidden");
         workspaceScreen.classList.remove("hidden");
         renderBuilderWorkspace();
+        await syncFromSupabase(false);
       } else {
         state.isBuilderLoggedIn = false;
         loginScreen.classList.remove("hidden");
@@ -1385,7 +1481,7 @@ create policy "Allow public uploads project-images" on storage.objects
       }
     }
 
-    document.getElementById("builder-login-form").addEventListener("submit", (e) => {
+    document.getElementById("builder-login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const userId = document.getElementById("builder-userid").value;
       const password = document.getElementById("builder-password").value;
@@ -1400,7 +1496,7 @@ create policy "Allow public uploads project-images" on storage.objects
         } catch (_err) {}
         document.getElementById("builder-password").value = "";
         showToast("Welcome to Prudhvi Infra Builder Workspace");
-        applyRouteView();
+        await applyRouteView();
       } else {
         errBox.classList.remove("hidden");
         showToast("Invalid User ID or Password", "error");
@@ -1640,7 +1736,7 @@ create policy "Allow public uploads project-images" on storage.objects
       document.getElementById("construction-modal").classList.add("hidden");
     }
 
-    document.getElementById("construction-request-form").addEventListener("submit", (e) => {
+    document.getElementById("construction-request-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const entry = {
         id: "cr_" + Date.now(),
@@ -1655,13 +1751,16 @@ create policy "Allow public uploads project-images" on storage.objects
         createdAt: Date.now()
       };
       state.construction.unshift(entry);
-      saveData();
+      localStorage.setItem(KEYS.construction, JSON.stringify(state.construction));
+      if (state.supabaseClient) {
+        await pushKeyToSupabase(KEYS.construction, state.construction);
+      }
       e.target.reset();
       closeConstructionModal();
       showToast("Construction consultation request submitted to Prudhvi Infra!");
     });
 
-    document.getElementById("site-visit-form").addEventListener("submit", (e) => {
+    document.getElementById("site-visit-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const booking = {
         id: "sv_" + Date.now(),
@@ -1677,7 +1776,10 @@ create policy "Allow public uploads project-images" on storage.objects
         createdAt: Date.now()
       };
       state.siteVisits.unshift(booking);
-      saveData();
+      localStorage.setItem(KEYS.siteVisits, JSON.stringify(state.siteVisits));
+      if (state.supabaseClient) {
+        await pushKeyToSupabase(KEYS.siteVisits, state.siteVisits);
+      }
 
       document.getElementById("site-visit-form").classList.add("hidden");
       const conf = document.getElementById("sv-confirmation");
@@ -1694,7 +1796,7 @@ create policy "Allow public uploads project-images" on storage.objects
       populateProjectDropdown();
     }
 
-    document.getElementById("contact-enquiry-form").addEventListener("submit", (e) => {
+    document.getElementById("contact-enquiry-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const msg = {
         id: "msg_" + Date.now(),
@@ -1706,7 +1808,13 @@ create policy "Allow public uploads project-images" on storage.objects
         createdAt: Date.now()
       };
       state.messages.unshift(msg);
-      saveData();
+      localStorage.setItem(KEYS.messages, JSON.stringify(state.messages));
+      if (state.supabaseClient) {
+        await pushKeyToSupabase(KEYS.messages, state.messages);
+      }
+      if (state.isBuilderLoggedIn) {
+        renderBuilderWorkspace();
+      }
       e.target.reset();
       showToast("Your message has been sent to Prudhvi Infra!");
     });
@@ -1727,6 +1835,9 @@ create policy "Allow public uploads project-images" on storage.objects
       }
 
       renderBuilderWorkspace();
+      if (state.supabaseClient) {
+        syncFromSupabase(false);
+      }
     }
 
     function renderBuilderWorkspace() {
@@ -1880,14 +1991,14 @@ create policy "Allow public uploads project-images" on storage.objects
 
       if (existing) {
         state.projects = state.projects.map(p => p.id === existing.id ? projectData : p);
-        if (!saveData()) {
+        if (!saveData(KEYS.projects)) {
           state.projects = state.projects.map(p => p.id === existing.id ? existing : p);
           return;
         }
         showToast("Project updated and published!");
       } else {
         state.projects.unshift(projectData);
-        if (!saveData()) {
+        if (!saveData(KEYS.projects)) {
           state.projects.shift();
           return;
         }
@@ -1928,7 +2039,7 @@ create policy "Allow public uploads project-images" on storage.objects
 
     function deleteBuilderProject(projectId) {
       state.projects = state.projects.filter(p => p.id !== projectId);
-      saveData();
+      saveData(KEYS.projects);
       renderPublicProjects();
       populateProjectDropdown();
       renderBuilderWorkspace();
@@ -1970,19 +2081,20 @@ create policy "Allow public uploads project-images" on storage.objects
 
     function renderBuilderCustomerMessages() {
       const container = document.getElementById("builder-contacts-list");
-      if (state.messages.length === 0) {
+      const sortedMsgs = [...state.messages].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      if (sortedMsgs.length === 0) {
         container.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-500 text-sm">No customer messages received yet.</div>`;
         return;
       }
 
-      container.innerHTML = state.messages.map(m => `
+      container.innerHTML = sortedMsgs.map(m => `
         <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div>
               <h3 class="font-bold text-navy-900 text-base">${escapeHtml(m.name)}</h3>
               <p class="text-xs font-semibold text-gold-600">${escapeHtml(m.subject)}</p>
             </div>
-            <span class="text-[11px] text-slate-400">${new Date(m.createdAt).toLocaleString()}</span>
+            <span class="text-[11px] text-slate-400">${m.createdAt ? new Date(m.createdAt).toLocaleString() : ""}</span>
           </div>
           <div class="text-xs text-slate-700 space-y-1 bg-slate-50 p-3 rounded-xl border border-slate-100">
             <div><strong>Phone:</strong> <a href="tel:${escapeHtml(m.phone)}" class="text-navy-900 underline">${escapeHtml(m.phone)}</a></div>
@@ -2027,7 +2139,7 @@ create policy "Allow public uploads project-images" on storage.objects
 
     function updateSiteVisitStatus(id, newStatus) {
       state.siteVisits = state.siteVisits.map(v => v.id === id ? { ...v, status: newStatus } : v);
-      saveData();
+      saveData(KEYS.siteVisits);
       showToast(`Site visit marked as ${newStatus}`);
     }
 
@@ -2063,7 +2175,7 @@ create policy "Allow public uploads project-images" on storage.objects
 
     function updateConstructionStatus(id, newStatus) {
       state.construction = state.construction.map(c => c.id === id ? { ...c, status: newStatus } : c);
-      saveData();
+      saveData(KEYS.construction);
       showToast(`Construction request status updated to ${newStatus}`);
     }
 
@@ -2074,7 +2186,7 @@ create policy "Allow public uploads project-images" on storage.objects
         email: document.getElementById("set-email").value.trim(),
         address: document.getElementById("set-address").value.trim()
       };
-      saveData();
+      saveData(KEYS.settings);
       applyContactSettingsToUI();
       showToast("Company contact information updated!");
     });
@@ -2092,7 +2204,7 @@ create policy "Allow public uploads project-images" on storage.objects
         showToast("Please enter a valid Supabase Project URL and Anon Key.", "error");
         return;
       }
-      await syncFromSupabase();
+      await syncFromSupabase(false);
       saveData();
       showToast("Supabase connected and synced!");
     });
@@ -2131,8 +2243,8 @@ create policy "Allow public uploads project-images" on storage.objects
       loadData();
       initSupabaseClient();
       resetBuilderProjectForm();
-      applyRouteView();
-      await syncFromSupabase();
+      await applyRouteView();
+      await syncFromSupabase(false);
     });
   </script>
 </body>
