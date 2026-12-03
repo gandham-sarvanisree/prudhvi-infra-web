@@ -1191,6 +1191,21 @@ create policy "Allow public uploads project-images" on storage.objects
           state.supabaseClient = window.supabase.createClient(state.supabaseCfg.url, state.supabaseCfg.anonKey);
           if (badge) {
             badge.textContent = "Supabase Connected";
+            badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+          }
+          return true;
+        } catch (err) {
+          console.warn("Supabase client init failed:", err);
+        }
+      }
+      state.supabaseClient = null;
+      if (badge) {
+        badge.textContent = "Local Mode";
+        badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700";
+      }
+      return false;
+    }
+
     async function pushKeyToSupabase(key, value, useKeepalive = false) {
       if (!state.supabaseClient && (!state.supabaseCfg || !state.supabaseCfg.url || !state.supabaseCfg.anonKey)) return false;
       const payload = { key, data: value, updated_at: new Date().toISOString() };
