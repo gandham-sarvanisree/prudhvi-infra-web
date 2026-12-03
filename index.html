@@ -939,13 +939,18 @@
             <div>
               <h2 class="font-display text-2xl font-bold text-navy-900">Customer Messages ("Send Us a Message")</h2>
               <p class="text-xs text-slate-500">Everyone who contacted Prudhvi Infra through the contact form is listed here with their details.</p>
-              <p id="builder-messages-sync-status" class="text-[11px] font-semibold text-slate-500 mt-1">Sync status: waiting...</p>
-            </div>
+            <p id="builder-messages-sync-status" class="text-[11px] font-semibold text-slate-500 mt-1">Sync status: waiting...</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="runSupabaseMessageDiagnostic()" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold">
+              Run Diagnostic
+            </button>
             <button type="button" onclick="refreshBuilderDataFromCloud()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold w-fit">
               ↻ Refresh Messages
             </button>
           </div>
-          <div id="builder-contacts-list" class="grid md:grid-cols-2 gap-5"></div>
+        </div>
+        <div id="builder-contacts-list" class="grid md:grid-cols-2 gap-5"></div>
         </div>
 
         <!-- BUILDER TAB 4: SITE VISIT BOOKINGS -->
@@ -1192,46 +1197,95 @@ create policy "Allow public uploads project-images" on storage.objects
     }
 
     async function pushKeyToSupabase(key, value) {
-      if (!state.supabaseClient) return false;
+      if (!state.supabaseClient && (!state.supabaseCfg || !state.supabaseCfg.url || !state.supabaseCfg.anonKey)) return false;
+      const payload = { key, data: value, updated_at: new Date().toISOString() };
       try {
-        const { error } = await state.supabaseClient
-          .from("prudhvi_store")
-          .upsert({ key, data: value, updated_at: new Date().toISOString() }, { onConflict: "key" });
-        if (error) {
-          console.warn("Supabase write warning:", error.message);
-          return false;
+        if (state.supabaseClient) {
+          const { error } = await state.supabaseClient
+            .from("prudhvi_store")
+            .upsert(payload, { onConflict: "key" });
+          if (!error) return true;
+          console.warn("Supabase JS write warning:", error.message);
         }
-        return true;
       } catch (_err) {
-        return false;
+        // Fall through to REST attempt
       }
+
+      if (state.supabaseCfg && state.supabaseCfg.url && state.supabaseCfg.anonKey) {
+        try {
+          const endpoint = `${state.supabaseCfg.url.replace(/\/+$/, "")}/rest/v1/prudhvi_store?on_conflict=key`;
+          const resp = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": state.supabaseCfg.anonKey,
+              "Authorization": `Bearer ${state.supabaseCfg.anonKey}`,
+              "Prefer": "resolution=merge-duplicates,return=minimal"
+            },
+            body: JSON.stringify([payload])
+          });
+          if (resp.ok) return true;
+        } catch (_restErr) {
+          // Ignore network error here
+        }
+      }
+      return false;
     }
 
     // Restating syncFromSupabase to surface exact database error messages and update sync status
     async function syncFromSupabase(showFeedback = false) {
       const statusEl = document.getElementById("builder-messages-sync-status");
-      if (!state.supabaseClient) {
+      if (!state.supabaseClient && (!state.supabaseCfg || !state.supabaseCfg.url || !state.supabaseCfg.anonKey)) {
         if (statusEl) statusEl.textContent = "Sync status: Local Mode (Supabase client not initialized)";
         if (showFeedback) showToast("Running in Local Mode (Supabase not connected in this browser).", "error");
         return false;
       }
       try {
-        const { data, error } = await state.supabaseClient
-          .from("prudhvi_store")
-          .select("key, data");
-        if (error || !Array.isArray(data)) {
-          const rawMsg = (error && error.message) ? error.message : "";
-          if (statusEl) statusEl.textContent = `Sync status: Read failed${rawMsg ? " — " + rawMsg : ""}`;
+        let rows = null;
+        let lastErrMsg = "";
+
+        if (state.supabaseClient) {
+          const { data, error } = await state.supabaseClient
+            .from("prudhvi_store")
+            .select("key, data");
+          if (!error && Array.isArray(data)) {
+            rows = data;
+          } else if (error && error.message) {
+            lastErrMsg = error.message;
+          }
+        }
+
+        if (!rows && state.supabaseCfg && state.supabaseCfg.url && state.supabaseCfg.anonKey) {
+          const endpoint = `${state.supabaseCfg.url.replace(/\/+$/, "")}/rest/v1/prudhvi_store?select=key,data`;
+          const resp = await fetch(endpoint, {
+            headers: {
+              "apikey": state.supabaseCfg.anonKey,
+              "Authorization": `Bearer ${state.supabaseCfg.anonKey}`
+            }
+          });
+          const body = await resp.json().catch(() => null);
+          if (resp.ok && Array.isArray(body)) {
+            rows = body;
+            lastErrMsg = "";
+          } else if (body && (body.message || body.msg || body.error)) {
+            lastErrMsg = body.message || body.msg || body.error;
+          } else if (!resp.ok) {
+            lastErrMsg = `HTTP ${resp.status}`;
+          }
+        }
+
+        if (!Array.isArray(rows)) {
+          const rawMsg = lastErrMsg || "Read failed";
+          if (statusEl) statusEl.textContent = `Sync status: Read failed — ${rawMsg}`;
           const keyHint = /invalid api key/i.test(rawMsg)
-            ? " Use the legacy 'anon' JWT key (starts with eyJ...) from Supabase Project Settings -> API Keys."
+            ? " Copy the 'anon' public key from the exact same Supabase project (tbnetjkiltdemfbglxmq) under Project Settings -> API Keys."
             : "";
-          const reason = rawMsg ? ` (${rawMsg})` : "";
-          if (showFeedback) showToast(`Could not read from Supabase${reason}.${keyHint} Check prudhvi_store table & RLS policy.`, "error");
+          if (showFeedback) showToast(`Could not read from Supabase (${rawMsg}).${keyHint} Check prudhvi_store table & RLS policy.`, "error");
           return false;
         }
 
         const map = {};
-        data.forEach((row) => {
+        rows.forEach((row) => {
           map[row.key] = parseJsonSafe(row.data, row.data);
         });
 
@@ -1241,7 +1295,6 @@ create policy "Allow public uploads project-images" on storage.objects
           if (map[KEYS.projects].length > 0 && !(remoteIsSeedOnly && localHasCustomProjects)) {
             state.projects = mergeProjectsById(state.projects, map[KEYS.projects]);
             localStorage.setItem(KEYS.projects, JSON.stringify(state.projects));
-            await pushKeyToSupabase(KEYS.projects, state.projects);
           } else if (localHasCustomProjects) {
             await pushKeyToSupabase(KEYS.projects, state.projects);
           }
@@ -1252,7 +1305,6 @@ create policy "Allow public uploads project-images" on storage.objects
         if (Array.isArray(map[KEYS.siteVisits])) {
           state.siteVisits = mergeEntriesById(state.siteVisits, map[KEYS.siteVisits]);
           localStorage.setItem(KEYS.siteVisits, JSON.stringify(state.siteVisits));
-          await pushKeyToSupabase(KEYS.siteVisits, state.siteVisits);
         } else if (state.siteVisits.length > 0) {
           await pushKeyToSupabase(KEYS.siteVisits, state.siteVisits);
         }
@@ -1260,7 +1312,6 @@ create policy "Allow public uploads project-images" on storage.objects
         if (Array.isArray(map[KEYS.construction])) {
           state.construction = mergeEntriesById(state.construction, map[KEYS.construction]);
           localStorage.setItem(KEYS.construction, JSON.stringify(state.construction));
-          await pushKeyToSupabase(KEYS.construction, state.construction);
         } else if (state.construction.length > 0) {
           await pushKeyToSupabase(KEYS.construction, state.construction);
         }
@@ -1268,7 +1319,6 @@ create policy "Allow public uploads project-images" on storage.objects
         if (Array.isArray(map[KEYS.messages])) {
           state.messages = mergeEntriesById(state.messages, map[KEYS.messages]);
           localStorage.setItem(KEYS.messages, JSON.stringify(state.messages));
-          await pushKeyToSupabase(KEYS.messages, state.messages);
         } else if (state.messages.length > 0) {
           await pushKeyToSupabase(KEYS.messages, state.messages);
         }
@@ -1291,6 +1341,23 @@ create policy "Allow public uploads project-images" on storage.objects
         if (showFeedback) showToast(`Error syncing with Supabase${reason}.`, "error");
         return false;
       }
+    }
+
+    // Direct write + read diagnostic for prudhvi_store messages
+    async function runSupabaseMessageDiagnostic() {
+      const statusEl = document.getElementById("builder-messages-sync-status");
+      if (!state.supabaseClient) initSupabaseClient();
+      if (!state.supabaseClient) {
+        showToast("Supabase client is not connected.", "error");
+        return;
+      }
+      const writeRes = await pushKeyToSupabase(KEYS.messages, state.messages);
+      if (!writeRes.ok) {
+        if (statusEl) statusEl.textContent = `Sync status: Write failed — ${writeRes.error}`;
+        showToast(`Write failed: ${writeRes.error}`, "error");
+        return;
+      }
+      await syncFromSupabase(true);
     }
 
     async function refreshBuilderDataFromCloud() {
@@ -1810,6 +1877,9 @@ create policy "Allow public uploads project-images" on storage.objects
     document.getElementById("contact-enquiry-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const statusEl = document.getElementById("builder-messages-sync-status");
+      if (!state.supabaseClient) {
+        initSupabaseClient();
+      }
       const msg = {
         id: "msg_" + Date.now(),
         name: document.getElementById("ce-name").value.trim(),
@@ -1821,20 +1891,25 @@ create policy "Allow public uploads project-images" on storage.objects
       };
       state.messages.unshift(msg);
       localStorage.setItem(KEYS.messages, JSON.stringify(state.messages));
-      let savedToCloud = false;
+      let writeRes = { ok: false, error: "Supabase not connected" };
       if (state.supabaseClient) {
-        savedToCloud = await pushKeyToSupabase(KEYS.messages, state.messages);
+        writeRes = await pushKeyToSupabase(KEYS.messages, state.messages);
       }
       if (statusEl) {
-        statusEl.textContent = savedToCloud
+        statusEl.textContent = writeRes.ok
           ? `Sync status: Saved to Supabase • ${state.messages.length} message(s) (${new Date().toLocaleTimeString()})`
-          : `Sync status: Saved locally only • ${state.messages.length} message(s)`;
+          : `Sync status: Saved locally only (${writeRes.error}) • ${state.messages.length} message(s)`;
       }
       if (state.isBuilderLoggedIn) {
         renderBuilderWorkspace();
       }
       e.target.reset();
-      showToast(savedToCloud ? "Your message has been sent and synced to Supabase!" : "Your message has been sent!");
+      showToast(
+        writeRes.ok
+          ? "Your message has been sent and synced to Supabase!"
+          : `Message saved on this device, but cloud sync failed: ${writeRes.error}`,
+        writeRes.ok ? "success" : "error"
+      );
     });
 
     // -----------------------------------------------------------------------
